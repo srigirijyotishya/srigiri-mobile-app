@@ -1,0 +1,549 @@
+{
+  "title": {
+    "kn": "ನವಗ್ರಹ ಚಿಂತಾಮಣಿ",
+    "en": "Navagraha Chintamani",
+    "hi": "नवग्रह चिंतामणि"
+  },
+  "languageCodes": [
+    "kn",
+    "en",
+    "hi"
+  ],
+  "defaultLanguage": "kn",
+  "questions": [
+    {
+      "id": 1,
+      "question": {
+        "kn": "ನನ್ನ ಮನಸ್ಸಿನಲ್ಲಿರುವ ಕಾರ್ಯವಾದೀತೇ ಹೇಗೆ?",
+        "en": "Will the work in my mind be accomplished? How will it happen?",
+        "hi": "मेरे मन में जो कार्य है, क्या वह पूरा होगा? कैसे होगा?"
+      },
+      "answers": [
+        {
+          "id": 1,
+          "kn": "ನಿನ್ನ ಮನಸ್ಸಿನಲ್ಲಿರುವ ಕಾರ್ಯದಲ್ಲಿ ವಿಳಂಬವಿದೆ. ಜನರ ಬೆಂಬಲ ಪಡೆದುಕೊಳ್ಳಿರಿ.",
+          "en": "there will be a delay in the work on your mind. Seek people's support.",
+          "hi": "तो आपके मन में चल रहे कार्य में विलंब होगा। लोगों का सहयोग लें."
+        },
+        {
+          "id": 2,
+          "kn": "ಮನಸ್ಸಿನಲ್ಲಿರುವ ಕಾರ್ಯವು ಶೀಘ್ರವಾಗಿ ನೆರವೇರುವುದು.",
+          "en": "the work in your mind will be completed quickly.",
+          "hi": "तो मन में रखा कार्य शीघ्र पूरा होगा।"
+        },
+        {
+          "id": 3,
+          "kn": "ಕಾರ್ಯವಾಗುವುದು ಅಸಾಧ್ಯ.",
+          "en": "the work is impossible to accomplish.",
+          "hi": "तो कार्य का पूरा होना असंभव है।"
+        },
+        {
+          "id": 4,
+          "kn": "ಬಹಳ ಜನರ ಸಹಾಯದಿಂದ ಆಗಬಹುದು. ವಿಫಲವಾದರೂ ಪ್ರಯತ್ನ ಮಾಡು.",
+          "en": "it may be accomplished with the help of many people. Even if unsuccessful, keep trying.",
+          "hi": "तो बहुत लोगों की सहायता से कार्य हो सकता है। असफल होने पर भी प्रयास करते रहें।"
+        },
+        {
+          "id": 5,
+          "kn": "ದೇವರ ಮೇಲೆ ಭಾರ ಹಾಕಿ ಪ್ರಯತ್ನ ಮಾಡು.",
+          "en": "place your faith in God and make the effort.",
+          "hi": "तो भगवान पर भरोसा रखकर प्रयास करें।"
+        },
+        {
+          "id": 6,
+          "kn": "ಹೆಣ್ಣು ಮಗಳ ಬೆಂಬಲ ಪಡೆಯಿರಿ ಕಾರ್ಯಾನುಕೂಲವಾಗುತ್ತದೆ.",
+          "en": "seek the support of a woman/girl; the work will become favorable.",
+          "hi": "तो किसी महिला/कन्या का सहयोग लें; कार्य अनुकूल होगा।"
+        },
+        {
+          "id": 7,
+          "kn": "ಸರ್ವಸಾಮಾನ್ಯವಾಗಿ ಕಾರ್ಯವಾಗುವುದಿಲ್ಲ. ಆದರೂ ಹೆಚ್ಚು ಪ್ರಯತ್ನ ಮಾಡಬೇಕು.",
+          "en": "generally the work will not happen. Nevertheless, you should make greater effort.",
+          "hi": "तो सामान्यतः कार्य नहीं होगा। फिर भी अधिक प्रयास करना चाहिए।"
+        },
+        {
+          "id": 8,
+          "kn": "ಕವಡೆಗಳು ಅಂಗಾತ ಬಿದ್ದರೆ ಬಹು ಜಾಗ್ರತೆಯಾಗುತ್ತದೆ.",
+          "en": "If the cowries fall face down, great caution is required.",
+          "hi": "यदि कौड़ियाँ उलटी गिरें, तो बहुत सावधानी रखनी चाहिए।"
+        },
+        {
+          "id": 9,
+          "kn": "ಕವಡೆಗಳು ಅಂಗಾತ ಬಿದ್ದರೆ ಪ್ರಯತ್ನ ಬಿಡಬಾರದು. ಮನಸ್ಸಿನ ಕಾರ್ಯಕ್ಕೆ ಬೆಂಬಲವಿದೆ. ಅಂತೂ ಆಗುತ್ತದೆ ಪ್ರಯತ್ನಮಾಡಬೇಕು ಸಿದ್ಧಿಸುತ್ತದೆ.",
+          "en": "If the cowries fall face down, do not give up the effort. There is support for the work in your mind. It will ultimately happen; keep trying.",
+          "hi": "यदि कौड़ियाँ उलटी गिरें, तो प्रयास नहीं छोड़ना चाहिए। मन के कार्य को समर्थन है। अंततः कार्य होगा; प्रयास करते रहें।"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "question": {
+        "kn": "ನನ್ನ ಚಿಂತೆ ಪರಿಹಾರವಾಗುವುದೇ ಹೇಗೆ?",
+        "en": "How will my worry be resolved?",
+        "hi": "मेरी चिंता का समाधान कैसे होगा?"
+      },
+      "answers": [
+        {
+          "id": 1,
+          "kn": "ನಿನ್ನ ಚಿಂತೆ ಅಗಾಧವಾದುದು. ಅದೂ ಒಬ್ಬಿಬ್ಬರ ಮುಖಾಂತರವಾಗಿ ಪರಿಹಾರವಾಗಬಹುದು.",
+          "en": "Your worry is great. It may be resolved through one or two people.",
+          "hi": "आपकी चिंता बहुत बड़ी है। उसका समाधान एक-दो लोगों के माध्यम से हो सकता है।"
+        },
+        {
+          "id": 2,
+          "kn": "ನಿನ್ನ ಚಿಂತೆಯನ್ನು ದೇವರೇ ಪರಿಹರಿಸಬೇಕು.",
+          "en": "Your worry must be resolved by God.",
+          "hi": "आपकी चिंता का समाधान भगवान ही करेंगे।"
+        },
+        {
+          "id": 3,
+          "kn": "ನಿನ್ನ ಚಿಂತೆ ಏಕೋಪ್ರಕಾರವಾಗಿ ಕಾಡುವುದಿದ್ದರೆ ಅದು ದೇವರಲ್ಲಿ ಹರಕೆ ಮಾಡಿಕೊಂಡು ಪ್ರಯತ್ನಿಸು.",
+          "en": "If your worry continues to trouble you, make a vow to God and make an effort.",
+          "hi": "यदि आपकी चिंता लगातार परेशान कर रही है, तो भगवान से मन्नत करके प्रयास करें।"
+        },
+        {
+          "id": 4,
+          "kn": "ನಿನ್ನ ಚಿಂತೆಯ ಪರಿಹಾರಕ್ಕೆ ಬೆಂಬಲವಿದೆ. ಪ್ರಯತ್ನಿಸು.",
+          "en": "There is support for resolving your worry. Make an effort.",
+          "hi": "आपकी चिंता के समाधान के लिए सहयोग है। प्रयास करें।"
+        },
+        {
+          "id": 5,
+          "kn": "ನಿನ್ನ ಚಿಂತೆಗೆ ಸಹಕಾರ, ಸಂಪತ್ತಂಟಾಗಿದೆ. ಬೇರೊಬ್ಬರ ಸಹಾಯ ಪಡೆದುಕೊ.",
+          "en": "There is cooperation and resources for your worry. Take another person's help.",
+          "hi": "आपकी चिंता के समाधान के लिए सहयोग और साधन हैं। किसी दूसरे व्यक्ति की सहायता लें।"
+        },
+        {
+          "id": 6,
+          "kn": "ನಿನ್ನ ಚಿಂತೆಯೇ ನಿನಗೆ ಶತ್ರುವಾಗಿದೆ ಪ್ರಯತ್ನಿಸಬೇಡ.",
+          "en": "Your own worry has become your enemy; do not make the attempt.",
+          "hi": "आपकी अपनी चिंता ही आपकी शत्रु बन गई है; प्रयास न करें।"
+        },
+        {
+          "id": 7,
+          "kn": "ನಿನ್ನ ಚಿಂತೆ ಅನುಕೂಲವಾದುದಾದರೂ ಆಗುವುದು ಕಠಿಣ.",
+          "en": "Although your concern is favorable, it will be difficult to accomplish.",
+          "hi": "यद्यपि आपकी चिंता का विषय अनुकूल है, फिर भी उसका होना कठिन है।"
+        },
+        {
+          "id": 8,
+          "kn": "ನಿನ್ನ ಚಿಂತೆ ಕಂಟಕಪ್ರಾಯವಾದುದು ಇದರಿಂದ ಯಾವ ಪ್ರಯೋಜನವೂ ಇರುವುದಿಲ್ಲ.",
+          "en": "Your worry is troublesome and thorny; nothing beneficial will come from it.",
+          "hi": "आपकी चिंता कष्टदायक है; इससे कोई लाभ नहीं होगा."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "question": {
+        "kn": "ನನ್ನ ಉದ್ಯೋಗದಲ್ಲಿ ಯಶಸ್ಸು ಸಿಗುವುದೇ?",
+        "en": "Will I get success in my work/job?",
+        "hi": "क्या मुझे अपने काम/नौकरी में सफलता मिलेगी?"
+      },
+      "answers": [
+        {
+          "id": 1,
+          "kn": "ನಿನ್ನ ಉದ್ಯೋಗವು ಉತ್ತಮ ರೀತಿಯಿಂದ ಸಾಗುತ್ತದೆ.",
+          "en": "Your work/job will proceed well.",
+          "hi": "आपका काम/नौकरी अच्छे ढंग से चलेगा।"
+        },
+        {
+          "id": 2,
+          "kn": "ನಿನ್ನ ಉದ್ಯೋಗವು ಪಾಲುಗಾರಿಕೆಯಲ್ಲಿ ಯಶಸ್ವಿಯಾದರೂ ಸ್ವಂತ ಉದ್ಯೋಗಕ್ಕೆ ಇನ್ನೂ ಕೆಲವು ಕಾಲ ವಿಳಂಬವಿದೆ.",
+          "en": "Your work may succeed in partnership, but there is still some delay before your own business succeeds.",
+          "hi": "आपका काम साझेदारी में सफल हो सकता है, लेकिन अपने स्वयं के व्यवसाय के लिए अभी कुछ समय का विलंब है।"
+        },
+        {
+          "id": 3,
+          "kn": "ನಿನ್ನ ಉದ್ಯೋಗಕ್ಕೆ ಒಬ್ಬಿಬ್ಬರ ಕಡೆಯಿಂದ ಅನುಕೂಲವಾಗುತ್ತದೆ. ಕುಲದೇವರಲ್ಲಿ ಹರಕೆ ಮಾಡಿಕೊಳ್ಳಿರಿ.",
+          "en": "Your work will receive support from one or two people. Make a vow to your family deity.",
+          "hi": "आपके काम को एक-दो लोगों की ओर से सहयोग मिलेगा। कुलदेवता से मन्नत करें।"
+        },
+        {
+          "id": 4,
+          "kn": "ನಿನ್ನ ಉದ್ಯೋಗವು ಸರಿಯಾಗುವುದಿಲ್ಲ. ಬೇರೆ ಯೋಜನೆಯನ್ನು ಮಾಡಿ.",
+          "en": "Your work will not go well. Make another plan.",
+          "hi": "आपका काम ठीक नहीं चलेगा। दूसरी योजना बनाइए।"
+        },
+        {
+          "id": 5,
+          "kn": "ನಿನ್ನ ಉದ್ಯೋಗವು ಉತ್ತಮವಾದರೂ ಮಧ್ಯಸ್ಥಿಕೆಯಲ್ಲಿ ತೊಂದರೆಯನ್ನು ಕೊಡುತ್ತದೆ.",
+          "en": "Although your work is good, it will cause trouble through intermediaries.",
+          "hi": "यद्यपि आपका काम अच्छा है, बीच-बचाव/मध्यस्थता के कारण परेशानी होगी।"
+        },
+        {
+          "id": 6,
+          "kn": "ನಿನ್ನ ಉದ್ಯೋಗಕ್ಕೆ ಕಳ್ಳಕಾಕರ ಭೀತಿಯು ತೋರಿಸುತ್ತದೆ.",
+          "en": "Your work shows a fear of thieves/robbery.",
+          "hi": "आपके काम में चोरों/चोरी का भय दिखाई देता है।"
+        },
+        {
+          "id": 7,
+          "kn": "ಹೆಣ್ಣುಮಕ್ಕಳನ್ನು ಆಶ್ರಯಿಸಿಕೊಂಡು ನಿನ್ನ ಉದ್ಯೋಗವನ್ನು ಆರಂಭಿಸು. ಒಳ್ಳೆಯ ಫಲ ಕೊಡುತ್ತದೆ.",
+          "en": "Start your work with the support of women/girls. It will give a good result.",
+          "hi": "महिलाओं/कन्याओं के सहयोग से अपना काम शुरू करें। अच्छा परिणाम मिलेगा।"
+        },
+        {
+          "id": 8,
+          "kn": "ನಿನ್ನ ಈ ಉದ್ಯೋಗವು ಯೋಚನೆಯಲ್ಲಿದ್ದರೂ ಮುಂದೆ ಅದರಿಂದ ಸುಖ ಉಂಟಾಗುತ್ತದೆ.",
+          "en": "Although this work is presently only in thought, it will bring happiness later.",
+          "hi": "यद्यपि यह काम अभी विचार में है, आगे चलकर इससे सुख मिलेगा।"
+        },
+        {
+          "id": 9,
+          "kn": "ನಿನ್ನ ಈ ಉದ್ಯೋಗವು ರಾಜಾಶ್ರಯಕ್ಕೆ ಪಾತ್ರವಾದುದಾದರೂ ಅದರಿಂದ ಅನಾನುಕೂಲ ಕೊಡುತ್ತದೆ.",
+          "en": "Although this work may receive royal/state patronage, it will cause inconvenience.",
+          "hi": "यद्यपि इस काम को राजाश्रय मिल सकता है, फिर भी इससे प्रतिकूलता होगी."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "question": {
+        "kn": "ಈ ಕಾಡಾಟ ಕರ್ಮ ಏಕೆ ಕಾಡುತ್ತಿದೆ?",
+        "en": "Why is this trouble/affliction troubling me?",
+        "hi": "यह कष्ट/बाधा मुझे क्यों परेशान कर रही है?"
+      },
+      "answers": [
+        {
+          "id": 1,
+          "kn": "ಈ ಕಾಡಾಟವು ಹೆಣ್ಣು ದೇವರ ಹರಕೆಯನ್ನು ಬಳಸುವುದರಿಂದಲೂ ಇಲ್ಲವೇ ಕಾಸು ಮೀಸಲು ಇಲ್ಲದಿರುವುದರಿಂದಲೂ ಕಾಡುತ್ತದೆ.",
+          "en": "This trouble is caused either by failing to fulfill a vow to a female deity or by not setting aside the required offering/money.",
+          "hi": "यह कष्ट किसी देवी की मन्नत पूरी न करने या आवश्यक धन/भेंट अलग न रखने के कारण है।"
+        },
+        {
+          "id": 2,
+          "kn": "ಈ ಕಾಡಾಟವು ನೆಲ ರಾಹು ಮನೆಹೊಕ್ಕು ಕಾಡುತ್ತಿದೆ. ಇದಕ್ಕೆ ಕಟ್ಟು ಮಾಡಿಸಿರಿ.",
+          "en": "This trouble is caused by Nela Rahu entering the house. Have the prescribed ritual remedy performed.",
+          "hi": "यह कष्ट नेल राहु के घर में प्रवेश करने के कारण है। इसके लिए निर्धारित अनुष्ठान कराएँ।"
+        },
+        {
+          "id": 3,
+          "kn": "ಈ ಕಾಡಾಟವು ಮದ್ದು ಮಾಂತ್ರಿಕ ಶೂನ್ಯದಿಂದ ಉಂಟಾಗಿದೆ ಕಾರಣ. ಕಟ್ಟಿನಿಂದ ಕಟ್ಟು ಮಾಡಿಸಿರಿ.",
+          "en": "This trouble has arisen due to magical/occult influence. Have the prescribed protective ritual performed.",
+          "hi": "यह कष्ट जादू/मांत्रिक शून्य के प्रभाव से उत्पन्न हुआ है। निर्धारित रक्षा-अनुष्ठान कराएँ।"
+        },
+        {
+          "id": 4,
+          "kn": "ಈ ಕಾಡಾಟವು ಗೃಹಚೇಷ್ಟೆಯಿಂದ ಕಾಡಲ್ಪಡುತ್ತಿದೆ. ಮಂತ್ರವನ್ನು ಹಾಕಿಸಿರಿ.",
+          "en": "This trouble is caused by disturbances in the household. Have the prescribed mantra/ritual performed.",
+          "hi": "यह कष्ट गृह-संबंधी बाधा के कारण है। निर्धारित मंत्र/अनुष्ठान कराएँ।"
+        },
+        {
+          "id": 5,
+          "kn": "ಈ ಕಾಡಾಟವು ಕಾಲು ಶನಿ ದೋಷ ಉಂಟಾಗಿದೆ. ಕಾಲು ಶನಿಯನ್ನು ತೆರೆಯಿರಿ.",
+          "en": "This trouble is due to Kalu Shani dosha. Perform the prescribed remedy for Kalu Shani.",
+          "hi": "यह कष्ट कालु शनि दोष के कारण है। कालु शनि का निर्धारित उपाय करें।"
+        },
+        {
+          "id": 6,
+          "kn": "ಕಾಡಾಟವು ಮನೆಯ ಹಿರಿಯರ ಕಾಟವಾಗಿದೆ. ಕಾಸು ಮೀಸಲು ಹಾಕಿರಿ (ಮುಡುಪು ಕಟ್ಟಿರಿ).",
+          "en": "The trouble is caused by the affliction of elders of the household. Set aside the required offering (tie the prescribed vow/ritual bundle).",
+          "hi": "यह कष्ट घर के बड़ों से संबंधित बाधा के कारण है। आवश्यक धन/भेंट अलग रखें और निर्धारित अनुष्ठान करें।"
+        },
+        {
+          "id": 7,
+          "kn": "ಈ ಕಾಡಾಟವು ಗಂಡು ದೇವರ ಕಡೆಯಿಂದಾಗಿದೆ. ಕಾಸು ಮೀಸಲು ಹಾಕಿರಿ.",
+          "en": "This trouble is from a male deity. Set aside the required offering.",
+          "hi": "यह कष्ट किसी देवता की ओर से है। आवश्यक धन/भेंट अलग रखें।"
+        },
+        {
+          "id": 8,
+          "kn": "ಈ ಕಾಡಾಟವು ಮನೆ ಮಾರಿನಲ್ಲಿ ಕೆಟ್ಟ ಗಾಳಿ ಸೇರಿಕೊಂಡಿದೆ ಹಾಗೂ ವಿಧಿ ರಾಹು ಸೇರಿರುವುದರಿಂದ ಕಾಡುತ್ತದೆ. ಇದಕ್ಕೆ ಕಟ್ಟು ಹಾಕಿರಿ.",
+          "en": "This trouble is caused by an evil influence entering the house and by Vidhi Rahu. Perform the prescribed protective remedy.",
+          "hi": "यह कष्ट घर में नकारात्मक वायु/प्रभाव आने और विधि राहु के कारण है। इसके लिए निर्धारित रक्षा-उपाय करें।"
+        },
+        {
+          "id": 9,
+          "kn": "ಈ ಕಾಡಾಟವು ಶತ್ರು ಭೀತಿಯಿಂದ ಬಂದುದಾಗಿದೆ. ಭೂತ ಭೈರವಿಗೆ ಮೊರೆ ಹೋಗಿ ಬೇಡಿಕೊಳ್ಳಿರಿ, ನಿಮಗೆ ಸುಖವಾಗುತ್ತದೆ.",
+          "en": "This trouble has come from fear/enmity. Seek refuge in Bhuta Bhairava and pray; you will find relief.",
+          "hi": "यह कष्ट शत्रु-भय के कारण आया है। भूत भैरव की शरण लेकर प्रार्थना करें; आपको सुख मिलेगा।"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "question": {
+        "kn": "ಈ ರೋಗ ಗುಣವಾದೀತೋ ಇಲ್ಲವೋ?",
+        "en": "Will this illness be cured or not?",
+        "hi": "क्या यह रोग ठीक होगा या नहीं?"
+      },
+      "answers": [
+        {
+          "id": 1,
+          "kn": "ಈ ರೋಗವು ಗುಣವಾಗುವುದು ಉತ್ತಮ ವೈದ್ಯರಿಗೆ ತೋರಿಸಿರಿ.",
+          "en": "The illness will be cured; show it to a good doctor.",
+          "hi": "यह रोग ठीक होगा; अच्छे डॉक्टर को दिखाएँ।"
+        },
+        {
+          "id": 2,
+          "kn": "ಈ ರೋಗವು ಗಾಳಿ ಸೋಂಕಿನಿಂದ ಬಂದಿದೆ. ಮಂತ್ರಗಾರರಿಗೆ ತೋರಿಸಿರಿ ಗುಣವಾಗುತ್ತದೆ.",
+          "en": "This illness has come from an air-borne/infectious influence. Consult the prescribed ritual practitioner; it will be cured.",
+          "hi": "यह रोग हवा/संक्रमण के कारण आया है। निर्धारित मंत्र-उपचार करने वाले को दिखाएँ; ठीक होगा।"
+        },
+        {
+          "id": 3,
+          "kn": "ಈ ರೋಗವು ದಾಟುವ ಮಾಟದಿಂದ ಬಂದಿದೆ. ದುಸ್ಸಾಧ್ಯವಾಗಿ ಗುಣವಾಗುತ್ತದೆ. ಮಂತ್ರಗಾರರು ವೈದ್ಯರಿಗೂ ತೋರಿಸಿರಿ.",
+          "en": "This illness is said to have come from a magical influence. It will be difficult to cure; consult both the ritual practitioner and a doctor.",
+          "hi": "यह रोग जादुई प्रभाव से आया बताया गया है। इसे ठीक करना कठिन होगा; मंत्र-उपचार करने वाले और डॉक्टर दोनों को दिखाएँ।"
+        },
+        {
+          "id": 4,
+          "kn": "ಈ ರೋಗ ವಾತದಿಂದ ಬಂದಿದೆ. ಗುಣವಾಗುವುದು, ಅತಿ ಪ್ರಯಾಸದಿಂದ ಗುಣವಾಗುವುದು.",
+          "en": "This illness has come from vata. It will be cured, but only with great effort.",
+          "hi": "यह रोग वात के कारण आया है। ठीक होगा, लेकिन बहुत प्रयास से।"
+        },
+        {
+          "id": 5,
+          "kn": "ಈ ರೋಗವು ಒಬ್ಬರನ್ನು ಸಂತೈಸಿ, ಕುಲದೇವರಿಗೆ ಬೇಡಿಕೊಳ್ಳುವುದರಿಂದ ಗುಣವಾಗುವುದು.",
+          "en": "This illness will be cured by consoling/appeasing the concerned person and praying to the family deity.",
+          "hi": "यह रोग संबंधित व्यक्ति को संतुष्ट करके और कुलदेवता से प्रार्थना करने से ठीक होगा।"
+        },
+        {
+          "id": 6,
+          "kn": "ಈ ರೋಗವು ಶತ್ರುಗಳಿಂದ ಬಂದಿದೆ. ವೈದ್ಯರಿಗೂ, ಮಾಂತ್ರಿಕರಿಗೂ ತೋರಿಸಿರಿ. ಕಷ್ಟ ಸಾಧ್ಯದಿಂದ ಗುಣವಾಗುತ್ತದೆ.",
+          "en": "This illness has come from enemies. Consult both a doctor and the prescribed ritual practitioner. It will be cured with difficulty.",
+          "hi": "यह रोग शत्रुओं के कारण आया है। डॉक्टर और निर्धारित मंत्र-उपचार करने वाले दोनों को दिखाएँ। कठिनाई से ठीक होगा।"
+        },
+        {
+          "id": 7,
+          "kn": "ಈ ರೋಗವು ಗ್ರಹಚಾರ ವಶಾತ್ ಕಾಡುತ್ತಿದೆ. ನವಗ್ರಹ ಶಾಂತಿ ಮಾಡಿಸಿರಿ. ಕಷ್ಟದಿಂದ ಗುಣವಾಗುತ್ತದೆ.",
+          "en": "This illness is troubling you due to planetary influences. Perform Navagraha Shanti; it will be cured with difficulty.",
+          "hi": "यह रोग ग्रहों के प्रभाव के कारण परेशान कर रहा है। नवग्रह शांति कराएँ; कठिनाई से ठीक होगा।"
+        },
+        {
+          "id": 8,
+          "kn": "ಈ ರೋಗವು ಮನೆ ಮಾರಿನ ಹಾಗೂ ಊರ ದೇವತೆಯ ಕಾಟವಾಗಿದೆ. ದೇವತೆಗೆ ಕಾಯಿ ಕರ್ಪೂರ ಮಾಡಿ ವೈದ್ಯರಿಗೆ ತೋರಿಸಿರಿ.",
+          "en": "This illness is due to the affliction of the household/local deity. Offer coconut and camphor to the deity and consult a doctor.",
+          "hi": "यह रोग घर/ग्राम देवता की बाधा के कारण है। देवता को नारियल और कपूर अर्पित करें और डॉक्टर को दिखाएँ।"
+        },
+        {
+          "id": 9,
+          "kn": "ಈ ರೋಗವು ಮಹಾತ್ಮರ ಶಾಪ, ಹುತ್ತ, ನಾಗರಹಾವು ಹಾಗೂ ಬಿಲ್ವ ವನಗಳನ್ನು ನಾಶ ಮಾಡಿರುವುದರಿಂದ ಉಂಟಾಗುತ್ತದೆ. ಇದಕ್ಕೆ ಅವುಗಳ ಜೀರ್ಣೋದ್ಧಾರ ಕೈಗೊಳ್ಳಬೇಕು ಸುಖವಾಗುತ್ತದೆ.",
+          "en": "This illness is said to arise from the curse of holy persons and from destroying anthills, cobras and bilva groves. Undertake their restoration/renovation and relief will come.",
+          "hi": "यह रोग महात्माओं के शाप तथा चींटी के टीले, नाग और बेल के वनों को नष्ट करने के कारण बताया गया है। उनका जीर्णोद्धार करें; सुख मिलेगा।"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "question": {
+        "kn": "ಈ ಹೊಲದಿಂದ ಸುಖವಾದೀತೇ?",
+        "en": "Will this land/field bring happiness?",
+        "hi": "क्या इस खेत/भूमि से सुख मिलेगा?"
+      },
+      "answers": [
+        {
+          "id": 1,
+          "kn": "ಈ ಹೊಲದಿಂದ ಖಂಡಿತವಾಗಿ ಸುಖವಾಗುತ್ತದೆ.",
+          "en": "This land will definitely bring happiness.",
+          "hi": "इस भूमि से निश्चित रूप से सुख मिलेगा।"
+        },
+        {
+          "id": 2,
+          "kn": "ಈ ಹೊಲದಿಂದ ಸುಖವಾಗದಿದ್ದರೂ ಪ್ರೇತಭೂಮಿ ಇದರಿಂದ ಮನೆ ಮಾರಿಗೆ ಸುಗಮವಾಗಲಾರದು. ದೇವರ ಮೊರೆ ಬಿದ್ದು ತೆಗೆದುಕೊಳ್ಳಿರಿ.",
+          "en": "Even if this land does not bring happiness, because it is a spirit-haunted land, it may not be suitable for the household. Seek God's refuge before taking it.",
+          "hi": "यदि इस भूमि से सुख न मिले, तो यह प्रेतभूमि होने के कारण घर-परिवार के लिए अनुकूल नहीं हो सकती। भगवान की शरण लेकर इसे लें।"
+        },
+        {
+          "id": 3,
+          "kn": "ಈ ಹೊಲವು ಬ್ರಹ್ಮ ಶಾಪಕ್ಕೆ ಗುರಿಯಾಗುವುದು. ಜಂಗಮರ ಸಂತೃಪ್ತಿಯಿಂದ ಸುಖವಾಗುವುದು.",
+          "en": "This land is subject to Brahma's curse. Happiness will come by satisfying Jangamas.",
+          "hi": "यह भूमि ब्रह्म-शाप से प्रभावित है। जंगमों को संतुष्ट करने से सुख मिलेगा।"
+        },
+        {
+          "id": 4,
+          "kn": "ಈ ಹೊಲದಿಂದ ಆತ್ಮಾನಂದ ಉಂಟಾಗುವುದು.",
+          "en": "This land will bring inner/spiritual happiness.",
+          "hi": "इस भूमि से आत्मिक आनंद मिलेगा।"
+        },
+        {
+          "id": 5,
+          "kn": "ದೇವ ಸಾನಿಧ್ಯ ಉಳ್ಳದ್ದು ಹಾಗೂ ನಿಧಿ ನಿಕ್ಷೇಪ ಉಳ್ಳದ್ದು. ಒಳ್ಳೆಯ ಸುಖವನ್ನು ಕೊಡುತ್ತದೆ.",
+          "en": "It has divine presence and hidden treasure/deposits. It will give good happiness.",
+          "hi": "यह देव-सान्निध्य और निधि/संपदा वाला स्थान है। अच्छा सुख देगा।"
+        },
+        {
+          "id": 6,
+          "kn": "ಈ ಹೊಲದಿಂದ ಸುಖವಿರುತ್ತದೆ. ದೇವರ ಮೇಲೆ ಭಾರ ಹಾಕಿಕೊಳ್ಳಿರಿ.",
+          "en": "There will be happiness from this land. Place your trust in God.",
+          "hi": "इस भूमि से सुख मिलेगा। भगवान पर भरोसा रखें।"
+        },
+        {
+          "id": 7,
+          "kn": "ಈ ಹೊಲದಿಂದ ಕಾಟ-ಕರ್ಮ ಉಂಟಾದರೂ ಕುಲ ದೇವರಿಗೆ ... ಮಾಡಿಕೊಳ್ಳಿರಿ ಸುಖವಾಗುತ್ತದೆ.",
+          "en": "Even if there is trouble/karma associated with this land, seek the family deity and perform the prescribed remedy; happiness will come.",
+          "hi": "यदि इस भूमि से बाधा/कर्म का प्रभाव हो, तो कुलदेवता की शरण लेकर निर्धारित उपाय करें; सुख मिलेगा।"
+        },
+        {
+          "id": 8,
+          "kn": "ಈ ಹೊಲದಿಂದ ಅತ್ಯಂತ ಪವಿತ್ರತೆ ಉಂಟಾಗುತ್ತದೆ. ಪ್ರಯತ್ನ ಮಾಡಿ ತೆಗೆದುಕೊಳ್ಳಿರಿ.",
+          "en": "This land will bring great purity. Make the effort and acquire it.",
+          "hi": "इस भूमि से अत्यंत पवित्रता मिलेगी। प्रयास करके इसे लें।"
+        },
+        {
+          "id": 9,
+          "kn": "ಈ ಹೊಲದಿಂದ ದರಿದ್ರ ಉಂಟಾಗಬಹುದು. ಜಲ ದೇವತೆಗಳ ಪ್ರಾರ್ಥನೆಯ ಬಲದಿಂದ ಸುಖವಾದೀತು.",
+          "en": "This land may bring poverty. Happiness will come through the power of prayers to the water deities.",
+          "hi": "इस भूमि से दरिद्रता हो सकती है। जल देवताओं की प्रार्थना से सुख मिलेगा।"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "question": {
+        "kn": "ಈ ಮನೆಯಿಂದ ಸುಖವಾದೀತೆ?",
+        "en": "Will this house bring happiness?",
+        "hi": "क्या इस घर से सुख मिलेगा?"
+      },
+      "answers": [
+        {
+          "id": 1,
+          "kn": "ಈ ಮನೆಯಿಂದ ಸದ್ಯಕ್ಕೆ ಸುಖ ದೊರಕದಿದ್ದರೂ, ಮುಂದೆ ತೋರುತ್ತದೆ.",
+          "en": "Although happiness may not be obtained from this house immediately, it will come later.",
+          "hi": "इस घर से अभी सुख न मिले, फिर भी आगे चलकर सुख मिलेगा।"
+        },
+        {
+          "id": 2,
+          "kn": "ಈ ಮನೆಯಲ್ಲಿ ಗ್ರಹ ಸಂಚಾರವಿದೆ. ಕಾವುಕಟ್ಟು ಮಾಡಿಕೊಳ್ಳಿರಿ.",
+          "en": "There is planetary movement/affliction in this house. Perform the prescribed protective remedy.",
+          "hi": "इस घर में ग्रहों का प्रभाव है। निर्धारित रक्षा-उपाय करें।"
+        },
+        {
+          "id": 3,
+          "kn": "ಈ ಮನೆಯಲ್ಲಿ ಅತ್ಯಂತ ಸುಖವಿದೆ.",
+          "en": "There is great happiness in this house.",
+          "hi": "इस घर में अत्यंत सुख है।"
+        },
+        {
+          "id": 4,
+          "kn": "ಈ ಮನೆಯಲ್ಲಿ ನಿಧಿ ನಿಕ್ಷೇಪಗಳಿರುತ್ತವೆ. ಕುಲದೇವರನ್ನು ಆಶ್ರಯಿಸಿ ಸುಖ ಪಡೆಯಬಹುದು.",
+          "en": "There are hidden treasures/deposits in this house. Take refuge in the family deity and you can obtain happiness.",
+          "hi": "इस घर में निधि/संपदा है। कुलदेवता की शरण लेकर सुख प्राप्त कर सकते हैं।"
+        },
+        {
+          "id": 5,
+          "kn": "ಈ ಮನೆಯಲ್ಲಿ ಉತ್ತಮೋತ್ತಮ ಸುಖವಿದೆ.",
+          "en": "There is excellent happiness in this house.",
+          "hi": "इस घर में उत्तम सुख है।"
+        },
+        {
+          "id": 6,
+          "kn": "ಈ ಮನೆಯಲ್ಲಿ ಹಣಕಾಸು ಮಕ್ಕಳು-ಮರಿಗಳಿಂದ ಸುಖವಿದೆ.",
+          "en": "There is happiness in this house through finances and children.",
+          "hi": "इस घर में धन और बच्चों के कारण सुख है।"
+        },
+        {
+          "id": 7,
+          "kn": "ಈ ಮನೆಯಲ್ಲಿ ಬಾಧಾ ಗ್ರಹಗಳ ಸಂಚಾರವಿದೆ. ಕಾವುಕಟ್ಟು ಮಾಡಿಕೊಳ್ಳಿರಿ.",
+          "en": "Afflicting planetary influences are present in this house. Perform the prescribed protective remedy.",
+          "hi": "इस घर में बाधक ग्रहों का प्रभाव है। निर्धारित रक्षा-उपाय करें।"
+        },
+        {
+          "id": 8,
+          "kn": "ಈ ಮನೆಯಲ್ಲಿ ಪರರ ಕುಟಿಲತ್ವ ಕಾಣುತ್ತದೆ.",
+          "en": "There is evidence of others' deceit/malice in this house.",
+          "hi": "इस घर में दूसरों की कुटिलता दिखाई देती है।"
+        },
+        {
+          "id": 9,
+          "kn": "ಈ ಮನೆಯಲ್ಲಿ ಸರ್ವಸಂಪದ ಉಂಟಾಗುತ್ತದೆ.",
+          "en": "This house will bring all-round prosperity.",
+          "hi": "इस घर में सर्वसंपदा प्राप्त होगी।"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "question": {
+        "kn": "ಈ ಬಾವಿಯಲ್ಲಿ ನೀರು ಬರುವುದೇ ಹೇಗೆ?",
+        "en": "How will the water be in this well?",
+        "hi": "इस कुएँ में पानी कैसा/कितना मिलेगा?"
+      },
+      "answers": [
+        {
+          "id": 1,
+          "kn": "ಈ ಬಾವಿಯಲ್ಲಿ ನೀರುಂಟು, ಧರೆಯಲ್ಲಿ ಹೆಚ್ಚು ಇದೆ.",
+          "en": "There is water in this well; there is plenty beneath the ground.",
+          "hi": "इस कुएँ में पानी है; धरती के भीतर पर्याप्त पानी है।"
+        },
+        {
+          "id": 2,
+          "kn": "ಈ ಬಾವಿಯಲ್ಲಿ ನೀರು ಸಪ್ಪೆಯಾಗಿ ಬಿಳುತ್ತದೆ.",
+          "en": "Water in this well will be shallow/appear near the surface.",
+          "hi": "इस कुएँ में पानी उथला होकर मिलेगा।"
+        },
+        {
+          "id": 3,
+          "kn": "ಈ ಬಾವಿಯಲ್ಲಿ ಜಲ ಪ್ರಮಾಣವು ಆಳವಾಗಿ ಬೀಳುತ್ತದೆ.",
+          "en": "The water level/quantity in this well lies deep.",
+          "hi": "इस कुएँ में जल की मात्रा गहराई में मिलेगी।"
+        },
+        {
+          "id": 4,
+          "kn": "ಈ ಬಾವಿಯಲ್ಲಿ ಅಲ್ಪ ಜಲವಿದ್ದರೂ ಉತ್ತಮ ಹಣ ಸಂಪಾದನೆಯಾಗುವುದು.",
+          "en": "Although there is little water in this well, it will bring good financial gain.",
+          "hi": "इस कुएँ में पानी कम होगा, फिर भी अच्छी धन-संपत्ति प्राप्त होगी।"
+        },
+        {
+          "id": 5,
+          "kn": "ಈ ಬಾವಿಯಲ್ಲಿ ದೇವಕನ್ನಿಕೆಯರು ಮತ್ತು ಜಲಕನ್ನಿಕೆಯರು ವಾಸ ಮಾಡುವರು.",
+          "en": "Divine maidens and water maidens are said to dwell in this well.",
+          "hi": "इस कुएँ में देवकन्याओं और जलकन्याओं का वास बताया गया है।"
+        },
+        {
+          "id": 6,
+          "kn": "ಈ ಬಾವಿಯಲ್ಲಿ ಸಿಹಿಕಹಿ ಮಿಶ್ರಿತ ಜಲವಿರುತ್ತದೆ.",
+          "en": "The water in this well will be a mixture of sweet and bitter.",
+          "hi": "इस कुएँ का पानी मीठा और कड़वा मिला-जुला होगा।"
+        },
+        {
+          "id": 7,
+          "kn": "ಈ ಬಾವಿಯಲ್ಲಿ ತುಂಬಾ ಜಲ ಕಾಣುವುದು ಹಾಗೂ ಈ ಬಾವಿಯಲ್ಲಿ ಪ್ರೇತ ಪಿಶಾಚಿಗಳು ವಾಸವಾಗುವವು.",
+          "en": "There will be plenty of water in this well, and spirits/ghosts are said to dwell in it.",
+          "hi": "इस कुएँ में बहुत पानी होगा और इसमें प्रेत-पिशाचों का वास बताया गया है।"
+        },
+        {
+          "id": 8,
+          "kn": "ಈ ಬಾವಿಯಲ್ಲಿ ತುಂಬಾ ಉತ್ಕೃಷ್ಟ ನೀರು ಬರುವುದು.",
+          "en": "Very excellent water will be found in this well.",
+          "hi": "इस कुएँ में बहुत उत्तम पानी मिलेगा।"
+        },
+        {
+          "id": 9,
+          "kn": "ಈ ಬಾವಿಯಲ್ಲಿ ಸರ್ವಸಂಪದವಾಗುತ್ತದೆ.",
+          "en": "This well will bring overall prosperity.",
+          "hi": "इस कुएँ से सर्वसंपदा प्राप्त होगी।"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "question": {
+        "kn": "ಈ ಹೆಣ್ಣಿನಿಂದ ಸುಖ ಉಂಟೋ, ಇಲ್ಲವೋ?",
+        "en": "Will there be happiness from this woman or not?",
+        "hi": "क्या इस स्त्री से सुख मिलेगा या नहीं?"
+      },
+      "answers": [
+        {
+          "id": 1,
+          "kn": "ಹೆಣ್ಣಿನಿಂದ ಸರ್ವೇಸಾಮಾನ್ಯವಾಗಿ ಸುಖ ಕಾಣುತ್ತದೆ.",
+          "en": "Generally, happiness will be seen from this woman.",
+          "hi": "सामान्यतः इस स्त्री से सुख मिलेगा।"
+        },
+        {
+          "id": 2,
+          "kn": "ಈ ಹೆಣ್ಣಿನಿಂದ ಸಂಸಾರವು ಅತ್ಯಂತ ಸುಖದಿಂದ ನಡೆಯಲ್ಪಟ್ಟು ಹೆಣ್ಣು-ಗಂಡು ಮಕ್ಕಳಿಂದ ಮನೆ ಬ...",
+          "en": "With this woman, family life will proceed with great happiness, and the household will be blessed with daughters and sons. [Source text continues/ends unclearly in scan.]",
+          "hi": "इस स्त्री के साथ गृहस्थ जीवन बहुत सुख से चलेगा और पुत्र-पुत्रियों से घर समृद्ध होगा। [स्रोत-पाठ स्कैन में आगे अस्पष्ट/अपूर्ण है।]"
+        },
+        {
+          "id": 3,
+          "kn": "ಈ ಹೆಣ್ಣು ಅಷ್ಟೇನು ಸುವರ್ತನೆ ಮಾಡಲಾರಳು.",
+          "en": "This woman may not behave very well / may not have very good conduct.",
+          "hi": "यह स्त्री बहुत अच्छा आचरण नहीं कर सकती है।"
+        }
+      ]
+    }
+  ]
+}

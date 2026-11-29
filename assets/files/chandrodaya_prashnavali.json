@@ -1,0 +1,130 @@
+{
+  "section": {
+    "id": "chandrodaya_prashnavali",
+    "title": {
+      "kn": "ಚಂದ್ರೋದಯ ಪ್ರಶ್ನಾವಳಿ",
+      "en": "Chandrodaya Prashnavali",
+      "hi": "चन्द्रोदय प्रश्नावली"
+    },
+    "source": {
+      "document": "User-provided clear scans, pages 165–166",
+      "note": "Kannada text transcribed from the supplied page images. A few words remain uncertain and are explicitly marked. English and Hindi are translations of the transcribed text."
+    }
+  },
+  "instructions": {
+    "kn": "ಯಾರಾದರೂ ಪ್ರಶ್ನೆ ಕೇಳಲು ಬಂದಾಗ, ಈ ಯಂತ್ರವನ್ನು ಉಪಯೋಗಿಸಬೇಕು. ಅವರಿಗೆ ಭಗವಾನ್ ಶಂಕರನ ಹೆಸರನ್ನು ತೆಗೆದುಕೊಂಡು ಯಂತ್ರದಲ್ಲಿಯ ಒಂದು ಅಂಕೆಯ ಮೇಲೆ ಕಣ್ಣು ಮುಚ್ಚಿಕೊಂಡು ಕೈ ಇಡಲು ಹೇಳಿರಿ. ಯಾವ ಅಂಕೆಯ ಮೇಲೆ ಕೈ ಇಡುವರೋ ಅದರ ಫಲವನ್ನು ತಿಳಿಸಿರಿ.",
+    "en": "When someone comes to ask a question, use this chart. Ask them to remember Lord Shankara, close their eyes, and place their hand on one number in the chart. Explain the result associated with the number they touch.",
+    "hi": "जब कोई व्यक्ति प्रश्न पूछने आए, तो इस चक्र का उपयोग करें। उससे भगवान शंकर का स्मरण करके आँखें बंद करके चक्र में किसी एक अंक पर हाथ रखने को कहें। फिर उस अंक से जुड़ा फल बताएं।",
+    "needsVerification": true
+  },
+  "grid": [
+    [
+      1,
+      2,
+      1,
+      3
+    ],
+    [
+      5,
+      4,
+      5,
+      6
+    ],
+    [
+      3,
+      7,
+      8,
+      4
+    ],
+    [
+      6,
+      9,
+      10,
+      11
+    ]
+  ],
+  "results": [
+    {
+      "id": 1,
+      "kn": "ನೀವು ಮನಸ್ಸಿನಲ್ಲಿ ಮಾಡಿಕೊಂಡ ಕಾರ್ಯವನ್ನು ಶಿವನು ಬೇಗ ಸಿದ್ಧಿಗೊಳಿಸುವನು. ಅದರಿಂದ ನಿಮಗೆ ಕಲ್ಯಾಣವೂ ಧನವೂ ದೊರೆಯುವುದು. ನಿಮ್ಮ ಎಲ್ಲಾ ಇಷ್ಟಗಳು ಪೂರ್ಣವಾಗುವವು. ಸಾಧ್ಯವಾದಲ್ಲಿ ಪ್ರತಿ ಸೋಮವಾರ ಶಿವ ಪೂಜೆ ಮಾಡಿರಿ. [ಕೊನೆಯ ಪದಗಳು ಸ್ಪಷ್ಟವಿಲ್ಲ; ಪರಿಶೀಲಿಸಿ.]",
+      "en": "Shiva will quickly bring the work you have in mind to completion. You will receive well-being and wealth, and your wishes will be fulfilled. If possible, worship Shiva every Monday. [The final words are unclear; verify them.]",
+      "hi": "शिव आपके मन में रखे कार्य को शीघ्र पूरा करेंगे। आपको कल्याण और धन मिलेगा तथा आपकी इच्छाएँ पूरी होंगी। संभव हो तो प्रत्येक सोमवार शिव पूजा करें। [अंतिम शब्द स्पष्ट नहीं हैं; सत्यापित करें।]",
+      "needsVerification": true
+    },
+    {
+      "id": 2,
+      "kn": "ಈಗ ನಿಮ್ಮ ಸಂಕಷ್ಟಗಳು ದೂರವಾಗುವ ದಿನಗಳು ಬಂದಿವೆ. ಒಳ್ಳೆಯ ದಿನಗಳು ಸಮೀಪಿಸುವುದರಿಂದ ನಿಮ್ಮ ಕಾರ್ಯವು ಅದೃಷ್ಟಕ್ಕೆ ಅವಶ್ಯವಾಗಿ ಸಿದ್ಧಿಸುವುದು. ಕಾರ್ತಿಕ ಮಾಸದಿಂದ ನಿಮ್ಮ ಸಂತೋಷ ಹೆಚ್ಚಾಗುತ್ತದೆ. ಮನೆಯಲ್ಲಿ ಸಿದ್ಧಿವಿನಾಯಕನ ಪೂಜೆ ಮಾಡಿರಿ, ನಿತ್ಯವೂ ಬಿಲ್ವಪತ್ರೆಯನ್ನು ಅರ್ಪಿಸಿರಿ.",
+      "en": "The time for your difficulties to pass has arrived. As good days approach, your work is likely to succeed. Your happiness will increase from the month of Kartika. Worship Siddhivinayaka at home and offer bilva leaves daily.",
+      "hi": "आपके कष्ट दूर होने का समय आ गया है। अच्छे दिन निकट आने से आपका कार्य सफल होने की संभावना है। कार्तिक मास से आपकी प्रसन्नता बढ़ेगी। घर में सिद्धिविनायक की पूजा करें और प्रतिदिन बिल्वपत्र अर्पित करें।",
+      "needsVerification": false
+    },
+    {
+      "id": 3,
+      "kn": "ನಿಮ್ಮ ಸಂಬಂಧಿಕರು ಮತ್ತು ಮಿತ್ರರಿಂದ ನಿಮಗೆ ಬಹಳ ಸಂತೋಷ ಪ್ರಾಪ್ತವಾಗುವುದು. ಈಗ ಒಳ್ಳೆಯ ದಿನಗಳು ಬಂದಿರುವುದರಿಂದ ಶುಭ ಕಾರ್ಯಗಳು ... [ಮುಂದಿನ ಭಾಗ ಮೂಲ ಚಿತ್ರದಲ್ಲಿ ಮುಂದುವರಿಯುತ್ತದೆ; ಕೊನೆಯ ಪದಗಳು ಪರಿಶೀಲಿಸಬೇಕು.]",
+      "en": "You will receive much happiness from your relatives and friends. As favorable days have arrived, auspicious activities ... [The sentence continues in the source; verify the ending.]",
+      "hi": "आपको रिश्तेदारों और मित्रों से बहुत प्रसन्नता मिलेगी। अनुकूल दिन आने से शुभ कार्य ... [वाक्य स्रोत में आगे जारी है; अंतिम भाग सत्यापित करें।]",
+      "needsVerification": true
+    },
+    {
+      "id": 4,
+      "kn": "ನಿಮ್ಮ ಕಾರ್ಯವು ಬೇಗ ಈಡೇರುವುದರಿಂದ ಶತ್ರುಗಳ ಕುಚೇಷ್ಟೆಗೆ ಕಿವಿಗೊಡಬಾರದು. ಸದಾಕಾಲ ಭಗವಂತನಲ್ಲಿ ವಿಶ್ವಾಸವಿಡಿ. ನೀವು ಅವಶ್ಯವಾಗಿ ದುರ್ಗಾಮಾತೆಯ ಪೂಜೆಯನ್ನು ಮಾಡಿರಿ.",
+      "en": "Your work will be completed soon, so do not pay heed to the mischief of enemies. Always trust the Divine. You should worship Goddess Durga.",
+      "hi": "आपका कार्य शीघ्र पूरा होगा, इसलिए शत्रुओं की चालों पर ध्यान न दें। हमेशा भगवान पर विश्वास रखें। दुर्गा माता की पूजा करें।",
+      "needsVerification": false
+    },
+    {
+      "id": 5,
+      "kn": "ನಿಮ್ಮ ಕಾರ್ಯವು ಅತ್ಯವಶ್ಯವಾಗಿ ಆಗೇ ಆಗುವುದು. ಭಗವಂತನ ಕೃಪೆಯಿಂದ ನಿಮಗೆ ಆನಂದದ ದಿನಗಳು ಪ್ರಾಪ್ತವಾಗುವವು. ಕೆಲದಿನಗಳ ನಂತರ ವ್ಯಾಪಾರದಲ್ಲಿ ಹೆಚ್ಚಾಗುವುದು. ನೀವು ಜಂಗಮರ ಸೇವೆಯಲ್ಲಿ ನಿರತರಾಗಬೇಕು.",
+      "en": "Your work will certainly be accomplished. By divine grace, happy days will come. After some days, business will increase. You should engage in service to Jangamas.",
+      "hi": "आपका कार्य अवश्य पूरा होगा। ईश्वर की कृपा से आनंद के दिन आएँगे। कुछ दिनों बाद व्यापार में वृद्धि होगी। आपको जंगमों की सेवा करनी चाहिए।",
+      "needsVerification": true
+    },
+    {
+      "id": 6,
+      "kn": "ನಿಮ್ಮ ಮನೋರಥವು ಈಡೇರುವವು. ಭಗವಂತನ ಕೃಪೆಯಿಂದ ನಿಮಗೆ ಆನಂದದ ದಿನಗಳು ದೊರೆಯುವವು. ದ್ರವ್ಯ ಲಾಭವು ಹೆಚ್ಚಾಗುವುದು. ಮನಸ್ಸಿನ ಸಂಬಂಧ ನಿಮ್ಮ ಇಚ್ಛೆಗಳು ಪೂರ್ಣಗೊಳ್ಳುವವು. ನೀವು ಪ್ರಾಣಿ ಪಕ್ಷಿಗಳಿಗೆ ಆಹಾರವನ್ನು ಕೊಡುತ್ತಾ ಹೋಗಬೇಕು.",
+      "en": "Your wish will be fulfilled. By divine grace, happy days will come and financial gain will increase. Your wishes will be fulfilled. Continue feeding animals and birds.",
+      "hi": "आपकी मनोकामना पूरी होगी। ईश्वर की कृपा से आनंद के दिन आएँगे और धन लाभ बढ़ेगा। आपकी इच्छाएँ पूरी होंगी। पशु-पक्षियों को भोजन देते रहें।",
+      "needsVerification": true
+    },
+    {
+      "id": 7,
+      "kn": "ನಿಮಗೆ ಗುಪ್ತ ಧನವು ದೊರೆಯುವುದು. ಅಲ್ಲದೆ ಪ್ರಿಯರಾದ ವ್ಯಕ್ತಿಗಳೊಂದಿಗೆ ನಿಮ್ಮ ಮಿಲನವಾಗುವುದು. ಪೂರ್ವ ಇಲ್ಲವೆ ಉತ್ತರ ದಿಕ್ಕಿನಿಂದ ಅಥವಾ ಬೇರೆ ಕಡೆಯಿಂದ ನಿಮಗೆ ಇಷ್ಟವಾದ ವಸ್ತು ಪ್ರಾಪ್ತಿಯಾಗುವುದು. ನೀವು ಭಗವಾನ್ ಶ್ರೀ ನರಸಿಂಹನ ಪೂಜೆ ಮಾಡುತ್ತಾ ಹೋಗಬೇಕು.",
+      "en": "You will obtain hidden wealth and meet people dear to you. Something you desire may come from the east, north, or another direction. Continue worshipping Lord Narasimha.",
+      "hi": "आपको गुप्त धन मिलेगा और प्रियजनों से मिलन होगा। पूर्व, उत्तर या किसी अन्य दिशा से आपकी मनचाही वस्तु प्राप्त हो सकती है। भगवान नरसिंह की पूजा करते रहें।",
+      "needsVerification": false
+    },
+    {
+      "id": 8,
+      "kn": "ಈಗ ನಿಮಗೆ ಒಳ್ಳೆಯ ದಿನಗಳು ಇಲ್ಲದಿರುವುದರಿಂದ ನಿಮ್ಮ ಕಾರ್ಯವು ಸದ್ಯಕ್ಕೆ ಈಡೇರುವುದಿಲ್ಲ. ಸ್ವಲ್ಪ ಮಟ್ಟಿಗೆ ಹಾನಿಯಾಗಬಹುದು. ಆದರೆ ಭವಿಷ್ಯದಲ್ಲಿ ಮಾತ್ರ ನಿಮಗೆ ಒಳ್ಳೆಯ ದಿನಗಳು ಬರಲಿವೆ. ಅದಕ್ಕಾಗಿ ಭಯಪಡಬೇಕಾಗಿಲ್ಲ. [ಕೊನೆಯ ಪದಗಳು ಸ್ಪಷ್ಟವಿಲ್ಲ; ಪರಿಶೀಲಿಸಿ.]",
+      "en": "Because the present period is not favorable, your work may not be completed immediately. There may be some loss, but good days will come in the future, so do not be afraid. [The final words are unclear; verify them.]",
+      "hi": "वर्तमान समय अनुकूल न होने के कारण आपका कार्य तुरंत पूरा नहीं होगा। कुछ हानि हो सकती है, लेकिन भविष्य में अच्छे दिन आएँगे, इसलिए डरने की आवश्यकता नहीं है। [अंतिम शब्द स्पष्ट नहीं हैं; सत्यापित करें।]",
+      "needsVerification": true
+    },
+    {
+      "id": 9,
+      "kn": "ನೀವು ಕೆಲ ದಿನಗಳಲ್ಲಿಯೇ ಕಾರ್ಯದಲ್ಲಿ ಬೇಳುವ ಸಂಭವವಿರುವುದು. ಅದಕ್ಕಾಗಿ ಗಾಬರಿಯಾಗದೆ ಶತ್ರುಗಳಿಂದ ನಿಮ್ಮನ್ನು ರಕ್ಷಿಸಿಕೊಳ್ಳುವ ಉಪಾಯವನ್ನು ಯೋಚಿಸಬೇಕು. ಭಗವಂತನನ್ನು ... [ಮಧ್ಯದ ಪದಗಳು ಪರಿಶೀಲಿಸಬೇಕು.]",
+      "en": "There may be a setback in your work within a few days. Do not panic; consider how to protect yourself from enemies. [Some middle words and the ending need verification.]",
+      "hi": "कुछ दिनों में आपके कार्य में बाधा आने की संभावना है। घबराएँ नहीं; शत्रुओं से अपनी रक्षा करने का उपाय सोचें। [बीच के कुछ शब्द और अंतिम भाग सत्यापित करना है।]",
+      "needsVerification": true
+    },
+    {
+      "id": 10,
+      "kn": "ಮೂರು ತಿಂಗಳುಗಳಲ್ಲಿ ಪೂರ್ವ ಅಥವಾ ಉತ್ತರ ದಿಕ್ಕಿನಿಂದ ನಿಮಗೆ ಧನ ಸಂಪಾದನೆಯ ಯೋಗವಿದೆ. ಆದರೆ ಅದೇ ವೇಳೆ ನಿಮಗೆ ಬೇರೆ ರೀತಿಯಲ್ಲಿ ದ್ರವ್ಯ ಅಪಹಾರವೂ ಸಂಭವಿಸಬಹುದು. ನೀವು ಸದಾಕಾಲದಲ್ಲಿ ಅನ್ನದಾನವನ್ನು ಮಾಡಬೇಕು.",
+      "en": "Within three months, there may be an opportunity for financial gain from the east or north. However, money may also be lost in another way during that period. Continue giving food in charity.",
+      "hi": "तीन महीनों के भीतर पूर्व या उत्तर दिशा से धन लाभ का योग है। हालांकि उसी समय किसी अन्य कारण से धन की हानि भी हो सकती है। अन्नदान करते रहें।",
+      "needsVerification": true
+    },
+    {
+      "id": 11,
+      "kn": "ನಿಮಗೆ ಯಾತ್ರೆಯನ್ನು ಮಾಡಬೇಕೆಂಬ ಅಭಿಲಾಷೆಯು ಇದ್ದರೆ ಯಾತ್ರೆಯಿಂದ ನಿಮಗೆ ಕಲ್ಯಾಣವು ಲಭಿಸುವುದು. ಯಾತ್ರೆಯಿಂದ ನಿಮಗೆ ಕೆಲಮಟ್ಟಿಗೆ ಲಾಭ ದೊರೆಯುವುದು. [ಕೊನೆಯ ಭಾಗ ಸ್ಪಷ್ಟವಿಲ್ಲ; ಪರಿಶೀಲಿಸಿ.]",
+      "en": "If you wish to undertake a journey, it will bring well-being and some benefit. [The final part is unclear; verify it.]",
+      "hi": "यदि आप यात्रा करना चाहते हैं, तो उससे कल्याण और कुछ लाभ मिलेगा। [अंतिम भाग स्पष्ट नहीं है; सत्यापित करें।]",
+      "needsVerification": true
+    }
+  ],
+  "implementationNotes": {
+    "gridMeaning": "Each grid cell contains a result ID. Tapping a cell retrieves results.find(item => item.id === cellValue).",
+    "grid": "The 4x4 grid is preserved exactly as visible in the source: [[1,2,1,3],[5,4,5,6],[3,7,8,4],[6,9,10,11]].",
+    "sourceCaution": "Translations are explanatory translations of the transcription, not independent source text. Verify entries marked needsVerification against the original book before publishing."
+  }
+}
