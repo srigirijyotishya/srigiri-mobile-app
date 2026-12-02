@@ -62,6 +62,9 @@ void main() async {
   // Initialize Translation Service & Session
   await TranslationService.init();
 
+  // Installed app version (from pubspec.yaml), used by the force-update check
+  await AppVersionChecker.init();
+
   // Asynchronously check for Shorebird OTA patches & Google Play in-app updates
   AppUpdateService.instance.checkForUpdates();
 

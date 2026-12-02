@@ -304,7 +304,7 @@ class _WeeklyHoroscopeScreenState extends State<WeeklyHoroscopeScreen> {
                                                   .updateTranslation(newCode);
                                             },
                                             onShare: () => _controller
-                                                .shareOrCopy(context, lang),
+                                                .shareHoroscope(context, lang),
                                           ),
                               ),
                             ),

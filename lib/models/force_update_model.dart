@@ -41,7 +41,7 @@ class ForceUpdateModel {
       updateMessage: json['message']?.toString() ?? json['update_message']?.toString() ?? 'A new version of Shrigiri Jyotishya is available. Please update to continue.',
       updateMessageKn: json['message_kn']?.toString() ?? json['update_message_kn']?.toString(),
       updateMessageHi: json['message_hi']?.toString() ?? json['update_message_hi']?.toString(),
-      updateUrl: json['update_url']?.toString().trim() ?? 'https://play.google.com/store/apps/details?id=com.shrigiri.jyotishya',
+      updateUrl: json['update_url']?.toString().trim() ?? 'https://play.google.com/store/apps/details?id=com.shrigirijyotishya.sirigiri',
       isForceUpdate: json['is_force_update'] == true || json['is_force_update'] == 1 || json['is_force_update'] == '1',
       isActive: json['is_active'] == null || json['is_active'] == true || json['is_active'] == 1 || json['is_active'] == '1',
     );

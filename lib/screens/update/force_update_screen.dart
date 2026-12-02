@@ -66,7 +66,13 @@ class _ForceUpdateScreenState extends State<ForceUpdateScreen> {
     });
 
     if (!isStillRequired) {
-      Navigator.of(context).pop();
+      // Opened as its own page → close it. Shown by AppVersionGate (no page to close) → ask the
+      // gate to re-check, which then shows the app again. Popping there would close the app's only page.
+      if (Navigator.of(context).canPop()) {
+        Navigator.of(context).pop();
+      } else {
+        AppVersionChecker.recheckRequests.value++;
+      }
     }
   }
 

@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 import '../services/api_service.dart';
 import '../services/cart_service.dart';
+import '../services/pending_payment.dart';
 import '../utils/payment_security_validator.dart';
 
 // [Chat #20: 1. not satisfied with cart screen ui design 2. add background image 3. cart item should be in one card 4. input tag also not professional, add validation 5. separte ui and logical part 6. add payment gatewaye to purchase instead of whatsapp 7. after payement payment invoice and purchaasing details should be redirect to the admin whatsapp 8. create a table in db & store the purchasing details of this]
@@ -20,11 +21,15 @@ class CartController extends ChangeNotifier {
   late final Razorpay _razorpay;
   String? currentRazorpayOrderId;
   String? currentOrderNumber;
+  dynamic currentOrderDbId;
 
   bool isLoading = false;
   bool isPaymentProcessing = false;
   String? errorMessage;
   Map<String, dynamic>? completedOrderData;
+
+  /// Checkout screen, for the full-screen "checking your payment" loader.
+  BuildContext? _checkoutContext;
 
   CartController() {
     _initUserData();
@@ -144,6 +149,10 @@ class CartController extends ChangeNotifier {
       return;
     }
 
+    // A previous order that was paid after all (app closed during UPI): show it, don't charge again
+    _checkoutContext = context;
+    if (await PendingPayment.settleBeforeNewPayment(context, kind: PaymentKind.product)) return;
+
     isLoading = true;
     notifyListeners();
 
@@ -177,6 +186,25 @@ class CartController extends ChangeNotifier {
         deliveryFee: 0.0,
       );
 
+      // Admin / astrologer: the server already created the order as paid (free) — no Razorpay.
+      // It appears in the admin panel's Orders to be packed and shipped like any other order.
+      if (orderRes?['free'] == true) {
+        currentOrderNumber = orderRes!['order_number']?.toString();
+        completedOrderData = {
+          'order_db_id': orderRes['order_db_id'],
+          'order_number': currentOrderNumber,
+          'payment_id': 'Free (admin / astrologer)',
+          'total_amount': 0,
+          'verified': true,
+          'customer_name': nameController.text.trim(),
+          'customer_phone': phoneController.text.trim(),
+          'address':
+              '${addressController.text.trim()}, ${cityController.text.trim()} - ${pincodeController.text.trim()}',
+        };
+        CartService.instance.clearCart();
+        return;
+      }
+
       // Everything comes from the server order: the key of the account that created the order,
       // the server-calculated amount and the Razorpay order id. Without a server order there is
       // nothing to pay for (and nothing the backend could verify), so stop here.
@@ -193,6 +221,7 @@ class CartController extends ChangeNotifier {
 
       currentRazorpayOrderId = rzpOrderId;
       currentOrderNumber = orderNumber;
+      currentOrderDbId = orderRes['order_db_id'];
 
       final options = {
         'key': razorpayKey,
@@ -221,6 +250,14 @@ class CartController extends ChangeNotifier {
         }
       };
 
+      // Kept on the phone until the server confirms it (see PendingPayment)
+      if (rzpOrderId.startsWith('order_')) {
+        await PendingPayment.saveProduct(
+          orderNumber: orderNumber,
+          razorpayOrderId: rzpOrderId,
+          items: {for (final i in cartItems) i.id: i.quantity},
+        );
+      }
       _razorpay.open(options);
     } catch (e) {
       errorMessage = 'Failed to initiate payment: $e';
@@ -255,23 +292,42 @@ class CartController extends ChangeNotifier {
         return;
       }
 
-      // Verify and record purchase in backend database
-      final verifyRes = await ApiService.verifyProductPayment(
-        razorpayOrderId: rzpOrderId,
-        razorpayPaymentId: rzpPaymentId,
-        razorpaySignature: rzpSignature,
-        orderNumber: currentOrderNumber ?? '',
-      );
+      // Verify and record purchase in backend database (full-screen loader: don't leave / pay again)
+      Future<bool> verifyNow() async {
+        final verifyRes = await ApiService.verifyProductPayment(
+          razorpayOrderId: rzpOrderId,
+          razorpayPaymentId: rzpPaymentId,
+          razorpaySignature: rzpSignature,
+          orderNumber: currentOrderNumber ?? '',
+        );
+        if (verifyRes?['success'] == true) return true;
+        // Verify did not answer: ask the server twice more whether Razorpay has the money
+        for (var i = 0; i < 2; i++) {
+          await Future<void>.delayed(const Duration(seconds: 2));
+          final r = await ApiService.reconcileProductOrder(orderNumber: currentOrderNumber, razorpayOrderId: rzpOrderId);
+          if (r.paid) return true;
+        }
+        return false;
+      }
+
+      final ctx = _checkoutContext;
+      final verified = ctx != null && ctx.mounted ? await PendingPayment.withLoader(ctx, verifyNow) : await verifyNow();
+      if (verified) {
+        await PendingPayment.clear(rzpOrderId);
+      } else {
+        // Still checked on the next start, but the cart is emptied below: nothing to take out later
+        await PendingPayment.saveProduct(orderNumber: currentOrderNumber ?? '', razorpayOrderId: rzpOrderId, items: const {});
+      }
 
       // The order now appears in the admin panel (Orders & Refunds) — no WhatsApp step.
       // If our server could not confirm the payment right now (network), Razorpay's webhook
       // confirms it shortly; the order shows as paid in My Orders once that happens.
       completedOrderData = {
-        'order_db_id': verifyRes?['order']?['id'],
+        'order_db_id': currentOrderDbId,
         'order_number': currentOrderNumber,
         'payment_id': rzpPaymentId,
         'total_amount': CartService.instance.totalPrice,
-        'verified': verifyRes?['success'] == true,
+        'verified': verified,
         'customer_name': nameController.text.trim(),
         'customer_phone': phoneController.text.trim(),
         'address':
@@ -288,8 +344,33 @@ class CartController extends ChangeNotifier {
     }
   }
 
-  void _handlePaymentError(PaymentFailureResponse response) {
+  Future<void> _handlePaymentError(PaymentFailureResponse response) async {
     isPaymentProcessing = false;
+
+    // Razorpay can report an error ("Something went wrong") although the UPI payment went through:
+    // ask the server (which asks Razorpay) before telling the user it failed.
+    final orderId = currentRazorpayOrderId ?? '';
+    final ctx = _checkoutContext;
+    if (orderId.startsWith('order_') && ctx != null && ctx.mounted) {
+      final r = await PendingPayment.confirmWithLoader(ctx, orderId, kind: PaymentKind.product);
+      if (r.paid) {
+        completedOrderData = {
+          'order_db_id': currentOrderDbId,
+          'order_number': currentOrderNumber,
+          'payment_id': 'Confirmed with Razorpay',
+          'total_amount': CartService.instance.totalPrice,
+          'verified': true,
+          'customer_name': nameController.text.trim(),
+          'customer_phone': phoneController.text.trim(),
+          'address':
+              '${addressController.text.trim()}, ${cityController.text.trim()} - ${pincodeController.text.trim()}',
+        };
+        CartService.instance.clearCart();
+        notifyListeners();
+        return;
+      }
+    }
+
     errorMessage =
         'Payment cancelled or failed (${response.code}): ${response.message}';
     notifyListeners();

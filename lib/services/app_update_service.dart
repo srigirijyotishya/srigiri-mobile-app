@@ -1,7 +1,9 @@
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:in_app_update/in_app_update.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shorebird_code_push/shorebird_code_push.dart';
+import '../utils/app_version_checker.dart';
 
 /// Centralized App Update Service
 /// Combines Shorebird Over-The-Air (instant patches) and Google Play In-App Updates.
@@ -46,8 +48,18 @@ class AppUpdateService {
   /// Google Play In-App Update: Prompts user inside app using native Google Play UI
   Future<void> _checkGooglePlayUpdate({bool force = false}) async {
     try {
+      // Our own update screen (force_update table) is showing: one update prompt is enough
+      final config = await AppVersionChecker.fetchConfig();
+      if (config != null && AppVersionChecker.isUpdateRequired(config)) return;
+
       final info = await InAppUpdate.checkForUpdate();
       if (info.updateAvailability == UpdateAvailability.updateAvailable) {
+        // Right after an update, Play's saved answer can still offer the version that is already
+        // installed: ask only when Play really has a newer version code.
+        final installed = int.tryParse((await PackageInfo.fromPlatform()).buildNumber) ?? 0;
+        final available = info.availableVersionCode;
+        if (installed == 0 || available == null || available <= installed) return;
+
         if (force || (info.updatePriority >= 4)) {
           // Full-screen immediate blocking update handled by Google Play
           debugPrint('[GooglePlay] Initiating Immediate Force Update...');
@@ -55,8 +67,8 @@ class AppUpdateService {
         } else {
           // Flexible background download
           debugPrint('[GooglePlay] Initiating Flexible Background Update...');
-          await InAppUpdate.startFlexibleUpdate();
-          await InAppUpdate.completeFlexibleUpdate();
+          final result = await InAppUpdate.startFlexibleUpdate();
+          if (result == AppUpdateResult.success) await InAppUpdate.completeFlexibleUpdate();
         }
       }
     } catch (e) {

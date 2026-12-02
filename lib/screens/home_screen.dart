@@ -6,6 +6,7 @@ import '../services/auth_service.dart';
 import '../services/api_service.dart';
 import '../services/cart_service.dart';
 import '../services/panchanga_notifications.dart';
+import '../services/pending_payment.dart';
 import '../utils/app_colors.dart';
 import 'login_screen.dart';
 import 'astrology/navagraha_questions_screen.dart';
@@ -19,6 +20,7 @@ import 'products/product_detail_screen.dart';
 import 'products/cart_screen.dart';
 import 'history/consultation_history_screen.dart';
 import '../widgets/custom_bottom_navigation.dart';
+import '../widgets/coming_soon_sheet.dart';
 import '../widgets/service_card.dart';
 import '../widgets/panchanga_home_card.dart';
 import '../widgets/product_card.dart';
@@ -48,6 +50,8 @@ class _HomeScreenState extends State<HomeScreen> {
     // Panchanga reminders: ask for the notification permission once, the first time Home opens
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) PanchangaNotifications.askOnFirstLaunch(context.locale.languageCode);
+      // A consultation paid while Android had closed the app (UPI): confirm it and save the answer
+      if (mounted) PendingPayment.resumeOnLaunch(context);
     });
   }
 
@@ -283,15 +287,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                       AppColors.serviceAstrologyGradientEnd,
                                     ],
                                     mandalaColor: AppColors.serviceAstrologyMandala,
-                                    onTap: () {
-                                      Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                          builder: (context) =>
-                                              const NavagrahaQuestionsScreen(),
-                                        ),
-                                      );
-                                    },
+                                    // Live chat with astrologers is not ready yet: show "coming soon"
+                                    onTap: () => showConsultationComingSoon(context),
                                   ),
                                   ServiceCard(
                                     title: "service_rashi".tr(),

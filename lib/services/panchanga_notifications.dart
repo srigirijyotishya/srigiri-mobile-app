@@ -28,6 +28,8 @@ class PanchangaNotifications {
   static const _kQuietNight = 'pn_quiet_night';
   static const _kScheduledKey = 'pn_scheduled_key';
   static const _kAskedOnLaunch = 'pn_asked_on_launch';
+  static const _kRahuDefaultDone = 'pn_rahu_default_done';
+  static const _rahu = 'rahu_kala';
 
   static bool get supported => !kIsWeb && Platform.isAndroid;
 
@@ -46,13 +48,26 @@ class PanchangaNotifications {
 
   // ------------------------------------------------------------------ user choices
 
-  /// Sections with reminders on. First run: the sections marked "on by default" in the admin panel.
+  /// Sections with reminders on. First run: Rahu Kala + the sections marked "on by default" in the admin panel.
   static Future<Set<String>> enabledSections(PanchangaData data) async {
     final prefs = await SharedPreferences.getInstance();
     if (prefs.getBool(_kInitialised) != true) {
-      return data.sections.where((s) => s.defaultNotify).map((s) => s.code).toSet();
+      return data.sections.where((s) => s.defaultNotify || s.code == _rahu).map((s) => s.code).toSet();
     }
     return (prefs.getStringList(_kSections) ?? const []).toSet();
+  }
+
+  /// Rahu Kala is switched on once, when notifications are first allowed. A phone that already had
+  /// reminders scheduled keeps the user's own choice, and switching it off later is respected.
+  static Future<void> _enableRahuOnce() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.getBool(_kRahuDefaultDone) == true) return;
+    final firstTime = prefs.getString(_kScheduledKey) == null;
+    if (firstTime && prefs.getBool(_kInitialised) == true) {
+      final set = (prefs.getStringList(_kSections) ?? const <String>[]).toSet()..add(_rahu);
+      await prefs.setStringList(_kSections, set.toList());
+    }
+    await prefs.setBool(_kRahuDefaultDone, true);
   }
 
   static Future<void> setSectionEnabled(PanchangaData data, String code, bool on, String lang) async {
@@ -133,7 +148,13 @@ class PanchangaNotifications {
     try {
       await init();
       await _plugin.cancelAll();
-      if (!await notificationsAllowed()) return;
+      if (!await notificationsAllowed()) {
+        // Nothing is scheduled now: forget the old state, so allowing later always schedules again
+        // (also after a reinstall, where Android restores the saved settings but not the alarms)
+        await (await SharedPreferences.getInstance()).remove(_kScheduledKey);
+        return;
+      }
+      await _enableRahuOnce();
 
       final enabled = await enabledSections(data);
       final quiet = await quietNight();

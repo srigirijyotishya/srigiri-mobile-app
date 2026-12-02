@@ -8,6 +8,7 @@ import '../../models/service_booking_model.dart';
 import '../../models/website_content_models.dart';
 import '../../services/api_service.dart';
 import '../../services/booking_api.dart';
+import '../../services/pending_payment.dart';
 import '../../utils/payment_contact.dart';
 import '../../utils/app_colors.dart';
 import '../../utils/privacy_consent.dart';
@@ -275,6 +276,10 @@ class _ServiceBookingScreenState extends State<ServiceBookingScreen> {
       return;
     }
 
+    // A previous booking that was paid after all (app closed during UPI): open it, don't charge again
+    if (_pending == null && await PendingPayment.settleBeforeNewPayment(context, kind: PaymentKind.booking)) return;
+    if (!mounted) return;
+
     setState(() => _submitting = true);
 
     var pending = _pending;
@@ -325,6 +330,9 @@ class _ServiceBookingScreenState extends State<ServiceBookingScreen> {
     final orderId = pending.razorpayOrderId ?? '';
     if (!pending.isFallbackOrder && orderId.startsWith('order_')) {
       options['order_id'] = orderId;
+      // Kept on the phone until the server confirms it (see PendingPayment)
+      await PendingPayment.saveBooking(bookingNo: pending.booking.bookingNo, razorpayOrderId: orderId);
+      if (!mounted) return;
     }
 
     try {
@@ -339,22 +347,49 @@ class _ServiceBookingScreenState extends State<ServiceBookingScreen> {
   Future<void> _onPaymentSuccess(PaymentSuccessResponse r) async {
     final pending = _pending;
     if (pending == null) return;
-    final res = await BookingApi.verifyPayment(
-      orderId: r.orderId ?? pending.razorpayOrderId ?? '',
-      paymentId: r.paymentId ?? '',
-      signature: r.signature ?? '',
-    );
+    final orderId = r.orderId ?? pending.razorpayOrderId ?? '';
+
+    // Full-screen loader while the server confirms; if verify fails, ask the server twice more
+    // whether Razorpay has the money before showing an error.
+    Future<bool> confirm() async {
+      final res = await BookingApi.verifyPayment(orderId: orderId, paymentId: r.paymentId ?? '', signature: r.signature ?? '');
+      if (res.ok) return true;
+      for (var i = 0; i < 2; i++) {
+        await Future<void>.delayed(const Duration(seconds: 2));
+        final rc = await BookingApi.reconcile(orderId);
+        if (rc.ok && rc.data!['paid'] == true) return true;
+      }
+      return false;
+    }
+
+    final ok = mounted ? await PendingPayment.withLoader(context, confirm) : await confirm();
+    if (ok) await PendingPayment.clear(orderId);
     if (!mounted) return;
     setState(() => _submitting = false);
-    if (res.ok) {
-      _openBooking(res.data!.bookingNo);
+    if (ok) {
+      _openBooking(pending.booking.bookingNo);
     } else {
-      // Money may have been taken: show the booking number so support can match it.
-      _snack('${tr('verifyFailed')} (${pending.booking.bookingNo}) ${res.message ?? ''}');
+      // Not confirmed yet: the webhook / cron confirm it if Razorpay has the money.
+      // Show the booking number so support can match it.
+      _snack('${tr('verifyFailed')} (${pending.booking.bookingNo})');
     }
   }
 
-  void _onPaymentError(PaymentFailureResponse r) {
+  Future<void> _onPaymentError(PaymentFailureResponse r) async {
+    // Razorpay can report an error ("Something went wrong") although the UPI payment went through:
+    // ask the server (which asks Razorpay) before telling the user it failed.
+    final pending = _pending;
+    final orderId = pending?.razorpayOrderId ?? '';
+    if (pending != null && orderId.startsWith('order_') && mounted) {
+      final check = await PendingPayment.confirmWithLoader(context, orderId, kind: PaymentKind.booking);
+      if (!mounted) return;
+      if (check.paid) {
+        setState(() => _submitting = false);
+        _openBooking(pending.booking.bookingNo);
+        return;
+      }
+    }
+
     // The devotee may change answers before retrying: next tap creates a fresh booking.
     // (The unpaid one stays "awaiting payment" and is hidden after a day.)
     _pending = null;

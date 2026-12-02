@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import '../models/force_update_model.dart';
 import '../services/api_service.dart';
 import '../screens/update/force_update_screen.dart';
@@ -9,14 +10,23 @@ class AppVersionChecker {
   /// =========================================================================
   /// APPLICATION CURRENT VERSION
   /// =========================================================================
-  /// Current release version of this mobile application.
-  /// Keep in sync with `version: 1.0.0+1` in `flutter/pubspec.yaml`.
-  /// Whenever a new version is released:
-  ///   1. Update `flutter/pubspec.yaml`
-  ///   2. Update [currentAppVersion] here
-  ///   3. Update `force_update` table in the database
+  /// Read from the installed app at start-up ([init]), i.e. `version:` in `flutter/pubspec.yaml`.
+  /// Release steps: 1) bump `version:` in pubspec.yaml  2) publish on Play Store
+  /// 3) only after it is live, set `current_version` in the `force_update` table.
   /// =========================================================================
-  static const String currentAppVersion = '1.0.0';
+  static String currentAppVersion = '0.0.0';
+
+  /// Bumped by the update screen's "Check again" button; [AppVersionGate] listens and re-checks.
+  static final ValueNotifier<int> recheckRequests = ValueNotifier(0);
+
+  /// Call once before runApp (main.dart).
+  static Future<void> init() async {
+    try {
+      currentAppVersion = (await PackageInfo.fromPlatform()).version;
+    } catch (e) {
+      debugPrint('[AppVersionChecker] Could not read app version: $e');
+    }
+  }
 
   /// Cached active configuration
   static ForceUpdateModel? _cachedConfig;
@@ -59,13 +69,16 @@ class AppVersionChecker {
 
   /// Evaluates whether an update is required based on the database configuration:
   /// 1. Table entry must be active (`is_active = 1`)
-  /// 2. If app version is strictly less than server's `current_version` or does not match
+  /// 2. If app version is strictly less than server's `current_version`
   /// 3. Or if app version is less than `min_supported_version`
   static bool isUpdateRequired(ForceUpdateModel config) {
     if (!config.isActive) return false;
 
-    final comparison = compareVersions(currentAppVersion, config.currentVersion);
-    final isOutdated = comparison < 0 || cleanVersion(currentAppVersion) != cleanVersion(config.currentVersion);
+    // Unknown own version → never block the user
+    if (currentAppVersion == '0.0.0') return false;
+
+    // Only an OLDER app is outdated. A newer app (server setting not updated yet) is never blocked.
+    final isOutdated = compareVersions(currentAppVersion, config.currentVersion) < 0;
 
     final minComparison = compareVersions(currentAppVersion, config.minSupportedVersion);
     final isBelowMin = minComparison < 0;
@@ -146,6 +159,7 @@ class _AppVersionGateState extends State<AppVersionGate> with WidgetsBindingObse
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    AppVersionChecker.recheckRequests.addListener(_checkVersion);
     // Initial check when app opens
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _checkVersion();
@@ -154,6 +168,7 @@ class _AppVersionGateState extends State<AppVersionGate> with WidgetsBindingObse
 
   @override
   void dispose() {
+    AppVersionChecker.recheckRequests.removeListener(_checkVersion);
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }

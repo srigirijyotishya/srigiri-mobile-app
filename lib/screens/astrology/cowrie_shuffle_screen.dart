@@ -6,6 +6,7 @@ import 'package:razorpay_flutter/razorpay_flutter.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../../models/invoice_model.dart';
 import '../../services/api_service.dart';
+import '../../services/pending_payment.dart';
 import '../../utils/payment_contact.dart';
 import '../../utils/app_colors.dart';
 import '../../widgets/app_button_content.dart';
@@ -121,15 +122,25 @@ class _CowrieShuffleScreenState extends State<CowrieShuffleScreen>
     if (_isProcessingPayment) return;
     HapticFeedback.selectionClick();
 
-    // Mobile number for Razorpay (asked once in the app instead of on Razorpay's own page)
-    final phone = await PaymentContact.ensurePhone(context);
-    if (phone == null || !mounted) return;
+    // A previous payment that went through after all: show it instead of charging again
+    if (await PendingPayment.settleBeforeNewPayment(context)) return;
+    if (!mounted) return;
 
     setState(() => _isProcessingPayment = true);
+
+    // Mobile number first (asked once, saved on the account; '' for admin / astrologer), so that
+    // cancelling it leaves no unpaid order behind and the order carries the number.
+    final phone = await PaymentContact.ensurePhone(context);
+    if (!mounted) return;
+    if (phone == null) {
+      setState(() => _isProcessingPayment = false);
+      return;
+    }
 
     final user = FirebaseAuth.instance.currentUser;
     final userId = user?.uid ?? 'guest_user';
     final userName = user?.displayName ?? 'Devotee';
+    final userPhone = phone.isEmpty ? user?.phoneNumber : phone;
 
     // 1. Create Order on Backend (fetches live dynamic price & Razorpay Order ID)
     final orderRes = await ApiService.createRazorpayOrder(
@@ -137,12 +148,28 @@ class _CowrieShuffleScreenState extends State<CowrieShuffleScreen>
       userId: userId,
       userName: userName,
       userEmail: user?.email,
-      userPhone: phone,
+      userPhone: userPhone,
+      consultation: ApiService.consultationPayload(
+        razorpayOrderId: '',
+        serviceSlug: 'navagraha_chintamani',
+        userId: userId,
+        userName: userName,
+        questionData: widget.questionData,
+        selectedAnswerId: _finalAnswerId(),
+      ),
     );
 
     if (mounted) {
       setState(() => _isProcessingPayment = false);
     }
+
+    // Admin / astrologer: the server made a free order — no Razorpay, show the answer directly
+    if (orderRes?['free'] == true) {
+      await _completeConsultation(orderId: orderRes!['razorpay_order_id'].toString(), paymentId: '', signature: '', free: true);
+      return;
+    }
+
+    if (!mounted) return;
 
     // Pay only against a server order, with the key of the account that created it
     // (no client-side key / amount fallbacks: the backend could not verify such a payment).
@@ -186,6 +213,18 @@ class _CowrieShuffleScreenState extends State<CowrieShuffleScreen>
     // Pass official Razorpay order_id when created via Razorpay server API
     if (rzpOrderId.isNotEmpty && !isFallbackOrder && rzpOrderId.startsWith('order_')) {
       options['order_id'] = rzpOrderId;
+      // Kept on the phone until the server confirms it: if Android closes the app during UPI,
+      // the answer is still saved / shown once the payment is confirmed with Razorpay.
+      await PendingPayment.save(ApiService.consultationPayload(
+        razorpayOrderId: rzpOrderId,
+        serviceSlug: 'navagraha_chintamani',
+        userId: userId,
+        userName: userName,
+        userEmail: user?.email,
+        userPhone: userPhone,
+        questionData: widget.questionData,
+        selectedAnswerId: _finalAnswerId(),
+      ));
     }
 
     try {
@@ -200,13 +239,27 @@ class _CowrieShuffleScreenState extends State<CowrieShuffleScreen>
     }
   }
 
-  Future<void> _handlePaymentSuccess(PaymentSuccessResponse response) async {
+  Future<void> _handlePaymentSuccess(PaymentSuccessResponse response) => _completeConsultation(
+        orderId: response.orderId ?? _currentRazorpayOrderId,
+        paymentId: response.paymentId ?? '',
+        signature: response.signature ?? '',
+        free: false,
+      );
+
+  /// After a Razorpay payment, or straight away for admin / astrologer (free): save the question,
+  /// answer and invoice on the server, then show the result.
+  Future<void> _completeConsultation({
+    required String orderId,
+    required String paymentId,
+    required String signature,
+    required bool free,
+  }) async {
     HapticFeedback.heavyImpact();
 
-    final rzpPaymentId = response.paymentId ?? '';
-    final rzpOrderId = response.orderId ?? _currentRazorpayOrderId;
+    final rzpPaymentId = paymentId;
+    final rzpOrderId = orderId;
 
-    if (!PaymentSecurityValidator.isValidPaymentId(rzpPaymentId)) {
+    if (!free && !PaymentSecurityValidator.isValidPaymentId(rzpPaymentId)) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Security alert: Invalid Payment ID format.')),
@@ -215,39 +268,68 @@ class _CowrieShuffleScreenState extends State<CowrieShuffleScreen>
       return;
     }
 
-    final answers = (widget.questionData['answers'] as List<dynamic>?) ?? [];
-    int finalAnswerId = _openCount;
-    if (answers.isNotEmpty && finalAnswerId > answers.length) {
-      finalAnswerId = ((finalAnswerId - 1) % answers.length) + 1;
-    }
+    final finalAnswerId = _finalAnswerId();
 
     final user = FirebaseAuth.instance.currentUser;
-    final invoice = await ApiService.verifyPaymentAndSave(
+    final verify = ApiService.verifyPaymentAndSave(
       razorpayOrderId: rzpOrderId,
       razorpayPaymentId: rzpPaymentId,
-      razorpaySignature: response.signature ?? '',
+      razorpaySignature: signature,
       serviceSlug: 'navagraha_chintamani',
       userId: user?.uid ?? 'guest_user',
       userName: user?.displayName ?? 'Devotee',
       userEmail: user?.email,
       userPhone: user?.phoneNumber,
-      amount: _dynamicPrice,
       questionData: widget.questionData,
       selectedAnswerId: finalAnswerId,
     );
+    // Paid: a full-screen loader while the server confirms (the user must not leave or pay again)
+    final invoice = free || !mounted ? await verify : await PendingPayment.withLoader(context, () => verify);
 
+    if (mounted && invoice == null) {
+      // Not confirmed by the server: never claim "verified". The order stays pending on the phone.
+      await PendingPayment.showNotConfirmed(context, free: free);
+      return;
+    }
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Payment Verified! Question, Answer & Invoice Saved.'),
+        SnackBar(
+          content: Text(free ? 'No payment needed (admin / astrologer). Answer saved.' : 'Payment Verified! Question, Answer & Invoice Saved.'),
         ),
       );
       _navigateToResult(invoice: invoice);
     }
   }
 
-  void _handlePaymentError(PaymentFailureResponse response) {
+  /// Answer for the number of open shells (wrapped into the available answers).
+  int _finalAnswerId() {
+    final answers = (widget.questionData['answers'] as List<dynamic>?) ?? [];
+    var id = _openCount;
+    if (answers.isNotEmpty && id > answers.length) {
+      id = ((id - 1) % answers.length) + 1;
+    }
+    return id;
+  }
+
+  Future<void> _handlePaymentError(PaymentFailureResponse response) async {
     HapticFeedback.vibrate();
+    if (!mounted) return;
+
+    // Razorpay can report an error ("Something went wrong") although the UPI payment went through.
+    // Ask the server (which asks Razorpay) before telling the user it failed.
+    final orderId = _currentRazorpayOrderId;
+    if (orderId.startsWith('order_')) {
+      final r = await PendingPayment.confirmWithLoader(context, orderId);
+      if (!mounted) return;
+      if (r.paid) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Payment received! Question, Answer & Invoice Saved.')),
+        );
+        _navigateToResult(invoice: r.invoice);
+        return;
+      }
+    }
+
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -319,16 +401,7 @@ class _CowrieShuffleScreenState extends State<CowrieShuffleScreen>
 
   void _navigateToResult({InvoiceModel? invoice}) {
     HapticFeedback.selectionClick();
-
-    final answers = (widget.questionData['answers'] as List<dynamic>?) ?? [];
-    int finalAnswerId = _openCount;
-
-    // Ensure valid answer id within bounds of available answers
-    if (answers.isNotEmpty) {
-      if (finalAnswerId > answers.length) {
-        finalAnswerId = ((finalAnswerId - 1) % answers.length) + 1;
-      }
-    }
+    final finalAnswerId = _finalAnswerId();
 
     Navigator.push(
       context,

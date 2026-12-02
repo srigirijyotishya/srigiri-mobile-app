@@ -13,6 +13,7 @@ import '../models/user_role_model.dart';
 import '../models/order_model.dart';
 import '../models/force_update_model.dart';
 import '../utils/payment_security_validator.dart';
+import 'pending_payment.dart';
 
 // [Chat #22: "create a role table in db based on this we will provide admin & user role based access"]
 
@@ -136,6 +137,7 @@ class ApiService {
     required String userName,
     String? userEmail,
     String? userPhone,
+    Map<String, dynamic>? consultation,
   }) async {
     // Frontend security checks against SQL injection and malformed inputs
     if (!PaymentSecurityValidator.isSqlSafe(serviceSlug) ||
@@ -153,6 +155,11 @@ class ApiService {
       'user_name': PaymentSecurityValidator.sanitize(userName, maxLength: 150),
       'user_email': userEmail != null ? PaymentSecurityValidator.sanitize(userEmail, maxLength: 150) : null,
       'user_phone': userPhone != null ? PaymentSecurityValidator.sanitize(userPhone, maxLength: 20) : null,
+      // Question / answer chosen before paying: the server keeps it with the order, so the answer is
+      // saved even if the app is closed during UPI and never confirms the payment itself.
+      if (consultation != null)
+        for (final e in consultation.entries)
+          if (e.key.startsWith('question_') || e.key.startsWith('answer_')) e.key: e.value,
     });
     if (res != null && res['success'] == true) {
       return res;
@@ -160,46 +167,40 @@ class ApiService {
     return null;
   }
 
-  /// 4. Verify Payment, Save Question & Answer in History, and Generate Invoice
-  static Future<InvoiceModel?> verifyPaymentAndSave({
+  /// Mobile number saved on the signed-in user's account. `ok` is false when the server could not
+  /// be asked (so "no number" and "no internet" are not mixed up).
+  /// `free`: admin / astrologer, who never pay.
+  static Future<({bool ok, String? phone, bool free})> myPhone() async {
+    final res = await _getRequest('/me/phone');
+    if (res == null || res['success'] != true) return (ok: false, phone: null, free: false);
+    final data = res['data'];
+    return (ok: true, phone: data is Map ? data['phone']?.toString() : null, free: data is Map && data['free'] == true);
+  }
+
+  static Future<bool> saveMyPhone(String phone) async {
+    final res = await _postRequest('/me/phone', {'phone': phone});
+    return res != null && res['success'] == true;
+  }
+
+  /// Body shared by /payment/verify and /payment/reconcile (everything except payment id + signature).
+  static Map<String, dynamic> consultationPayload({
     required String razorpayOrderId,
-    required String razorpayPaymentId,
-    required String razorpaySignature,
     required String serviceSlug,
     required String userId,
     required String userName,
     String? userEmail,
     String? userPhone,
-    required double amount,
     required Map<String, dynamic> questionData,
     required int selectedAnswerId,
-  }) async {
-    // Security validation against invalid IDs and injection patterns
-    if (!PaymentSecurityValidator.isValidPaymentId(razorpayPaymentId) ||
-        !PaymentSecurityValidator.isValidOrderId(razorpayOrderId)) {
-      debugPrint('Security warning: Invalid Payment/Order ID: $razorpayPaymentId / $razorpayOrderId');
-      return null;
-    }
-
-    if (!PaymentSecurityValidator.isSqlSafe(razorpaySignature) ||
-        !PaymentSecurityValidator.isSqlSafe(serviceSlug) ||
-        !PaymentSecurityValidator.isSqlSafe(userId) ||
-        !PaymentSecurityValidator.isSqlSafe(userName)) {
-      debugPrint('Security alert: SQL injection tokens detected in verification payload.');
-      return null;
-    }
-
+  }) {
     final qMap = Map<String, dynamic>.from(questionData['question'] as Map? ?? {});
     final answers = List<dynamic>.from(questionData['answers'] as Iterable? ?? const []);
     final matchedAnswer = answers.firstWhere(
       (a) => a is Map && int.tryParse(a['id'].toString()) == selectedAnswerId,
       orElse: () => answers.isNotEmpty ? answers.first : <String, dynamic>{'id': selectedAnswerId},
     );
-
-    final payload = {
+    return {
       'razorpay_order_id': PaymentSecurityValidator.sanitize(razorpayOrderId, maxLength: 64),
-      'razorpay_payment_id': PaymentSecurityValidator.sanitize(razorpayPaymentId, maxLength: 64),
-      'razorpay_signature': PaymentSecurityValidator.sanitize(razorpaySignature, maxLength: 128),
       'service_slug': PaymentSecurityValidator.sanitize(serviceSlug, maxLength: 64),
       'user_id': PaymentSecurityValidator.sanitize(userId, maxLength: 128),
       'user_name': PaymentSecurityValidator.sanitize(userName, maxLength: 150),
@@ -214,62 +215,108 @@ class ApiService {
       'answer_en': matchedAnswer['en'] ?? '',
       'answer_hi': matchedAnswer['hi'] ?? '',
     };
+  }
+
+  /// Asks the server whether a consultation order was paid at Razorpay, without the app's
+  /// success callback (lost when Android closed the app during UPI). If paid, the server saves
+  /// the answer + invoice. `status`: paid | not_paid | not_found | forbidden | unknown.
+  static Future<({bool paid, String status, InvoiceModel? invoice})> reconcilePayment(Map<String, dynamic> payload) async {
+    final res = await _postRequest('/payment/reconcile', payload);
+    if (res == null) return (paid: false, status: 'unknown', invoice: null);
+    final paid = res['paid'] == true;
+    InvoiceModel? invoice;
+    if (res['invoice'] is Map<String, dynamic>) {
+      invoice = InvoiceModel.fromJson(res['invoice'] as Map<String, dynamic>);
+      _localInvoicesCache[invoice.orderId] = invoice;
+    }
+    return (paid: paid, status: (res['status'] ?? (paid ? 'paid' : 'unknown')).toString(), invoice: invoice);
+  }
+
+  /// Product order whose payment the app could not confirm: the server asks Razorpay and marks
+  /// it paid if the money is there. `status`: paid | not_paid | unknown.
+  static Future<({bool paid, String status})> reconcileProductOrder({String? orderNumber, String? razorpayOrderId}) async {
+    final res = await _postRequest('/products/reconcile', {
+      if (orderNumber != null && orderNumber.isNotEmpty) 'order_number': orderNumber,
+      if (razorpayOrderId != null && razorpayOrderId.isNotEmpty) 'razorpay_order_id': razorpayOrderId,
+    });
+    if (res == null) return (paid: false, status: 'unknown');
+    final paid = res['paid'] == true;
+    return (paid: paid, status: (res['status'] ?? (paid ? 'paid' : 'unknown')).toString());
+  }
+
+  /// 4. Verify Payment, Save Question & Answer in History, and Generate Invoice.
+  /// Null when the server did not confirm it (never a made-up local invoice).
+  static Future<InvoiceModel?> verifyPaymentAndSave({
+    required String razorpayOrderId,
+    required String razorpayPaymentId,
+    required String razorpaySignature,
+    required String serviceSlug,
+    required String userId,
+    required String userName,
+    String? userEmail,
+    String? userPhone,
+    required Map<String, dynamic> questionData,
+    required int selectedAnswerId,
+  }) async {
+    // Security validation against invalid IDs and injection patterns.
+    // Free orders of admin / astrologer have a server-made "staff_ord_…" id and no payment id
+    // (the server checks the role again from the login token).
+    final isStaffFree = RegExp(r'^staff_ord_[a-f0-9]{16}$').hasMatch(razorpayOrderId);
+    if (!isStaffFree &&
+        (!PaymentSecurityValidator.isValidPaymentId(razorpayPaymentId) ||
+            !PaymentSecurityValidator.isValidOrderId(razorpayOrderId))) {
+      debugPrint('Security warning: Invalid Payment/Order ID: $razorpayPaymentId / $razorpayOrderId');
+      return null;
+    }
+
+    if (!PaymentSecurityValidator.isSqlSafe(razorpaySignature) ||
+        !PaymentSecurityValidator.isSqlSafe(serviceSlug) ||
+        !PaymentSecurityValidator.isSqlSafe(userId) ||
+        !PaymentSecurityValidator.isSqlSafe(userName)) {
+      debugPrint('Security alert: SQL injection tokens detected in verification payload.');
+      return null;
+    }
+
+    final payload = {
+      ...consultationPayload(
+        razorpayOrderId: razorpayOrderId,
+        serviceSlug: serviceSlug,
+        userId: userId,
+        userName: userName,
+        userEmail: userEmail,
+        userPhone: userPhone,
+        questionData: questionData,
+        selectedAnswerId: selectedAnswerId,
+      ),
+      'razorpay_payment_id': PaymentSecurityValidator.sanitize(razorpayPaymentId, maxLength: 64),
+      'razorpay_signature': PaymentSecurityValidator.sanitize(razorpaySignature, maxLength: 128),
+    };
 
     final res = await _postRequest('/payment/verify', payload);
     if (res != null && res['success'] == true && res['invoice'] is Map<String, dynamic>) {
       final invoice = InvoiceModel.fromJson(res['invoice'] as Map<String, dynamic>);
       _localInvoicesCache[invoice.orderId] = invoice;
+      await PendingPayment.clear(razorpayOrderId);
       return invoice;
     }
 
-    // Fallback local record if XAMPP server wasn't reachable during mobile test
-    final fallbackOrderId = DateTime.now().millisecondsSinceEpoch ~/ 1000;
-    final nowStr = DateTime.now().toString().substring(0, 19);
-    final fallbackTitle = serviceSlug == 'chandrodaya_prashna'
-        ? 'Chandrodaya Prashna'
-        : 'Navagraha Chintamani';
-    final fallbackInvoice = InvoiceModel(
-      id: fallbackOrderId,
-      invoiceNumber: 'INV-${DateTime.now().year}-$fallbackOrderId',
-      orderId: fallbackOrderId,
-      userId: userId,
-      userName: userName,
-      userEmail: userEmail,
-      serviceSlug: serviceSlug,
-      serviceTitle: fallbackTitle,
-      amount: amount,
-      currency: 'INR',
-      razorpayPaymentId: razorpayPaymentId,
-      razorpayOrderId: razorpayOrderId.isNotEmpty ? razorpayOrderId : 'ord_$fallbackOrderId',
-      issuedAt: nowStr,
-    );
+    // Verify did not answer (network / server hiccup after the money was taken): ask the server
+    // twice more whether Razorpay has the payment.
+    if (!isStaffFree) {
+      final body = Map<String, dynamic>.from(payload)
+        ..remove('razorpay_payment_id')
+        ..remove('razorpay_signature');
+      for (var i = 0; i < 2; i++) {
+        await Future<void>.delayed(const Duration(seconds: 2));
+        final r = await reconcilePayment(body);
+        if (r.paid && r.invoice != null) {
+          await PendingPayment.clear(razorpayOrderId);
+          return r.invoice;
+        }
+      }
+    }
 
-    _localInvoicesCache[fallbackOrderId] = fallbackInvoice;
-    _localHistoryCache.insert(
-      0,
-      ConsultationHistoryModel(
-        id: fallbackOrderId,
-        orderId: fallbackOrderId,
-        userId: userId,
-        serviceSlug: serviceSlug,
-        questionId: int.tryParse(questionData['id']?.toString() ?? '1') ?? 1,
-        questionKn: qMap['kn']?.toString() ?? '',
-        questionEn: qMap['en']?.toString() ?? '',
-        questionHi: qMap['hi']?.toString() ?? '',
-        answerId: selectedAnswerId,
-        answerKn: matchedAnswer['kn']?.toString() ?? '',
-        answerEn: matchedAnswer['en']?.toString() ?? '',
-        answerHi: matchedAnswer['hi']?.toString() ?? '',
-        amount: amount,
-        currency: 'INR',
-        razorpayPaymentId: razorpayPaymentId,
-        razorpayOrderId: fallbackInvoice.razorpayOrderId,
-        invoiceNumber: fallbackInvoice.invoiceNumber,
-        createdAt: nowStr,
-      ),
-    );
-
-    return fallbackInvoice;
+    return null;
   }
 
   /// 5. Fetch User Consultation & Payment History
@@ -708,7 +755,7 @@ class ApiService {
   /// 18. Fetch Contact Us & Site Settings for WhatsApp Checkout (`cart-page-content.tsx`)
   static Future<WebsiteCheckoutMeta> getWebsiteCheckoutMeta() async {
     String whatsappPhone = '9739304496';
-    String canonicalUrl = 'https://shrigirijyotishya.com/';
+    String canonicalUrl = 'https://srigirijyotishya.com/';
 
     try {
       final results = await Future.wait([

@@ -15,6 +15,10 @@ import '../bookings/bookings_list_screen.dart';
 import '../orders/admin_orders_screen.dart';
 import '../../services/booking_api.dart';
 import '../about/about_us_screen.dart';
+import '../panchanga/panchanga_screen.dart';
+import '../../services/panchanga_notifications.dart';
+import '../../utils/app_share.dart';
+import '../../utils/payment_contact.dart';
 import '../../widgets/google_translate_button.dart';
 import '../../widgets/mandala_card.dart';
 
@@ -87,6 +91,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   /// Opens the "Become an Astrologer" web form in the browser with a short-lived signed link,
   /// so the user does not have to sign in again on the web.
+  // Kept for when the "Become an Astrologer" menu item is shown again (commented out in build()).
+  // ignore: unused_element
   Future<void> _openBecomeAstrologer() async {
     if (_isOpeningApply) return;
     setState(() => _isOpeningApply = true);
@@ -457,14 +463,40 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               Navigator.push(context, MaterialPageRoute(builder: (_) => const MyOrdersScreen()));
                             },
                           ),
-                          if (_userProfile?.roleName.toLowerCase() != 'astrologer')
+                          _buildMenuTile(
+                            icon: Icons.phone_android_rounded,
+                            iconColor: AppColors.serviceChandrodayaMandala,
+                            title: 'Mobile Number',
+                            subtitle: 'Used for payment receipts and UPI',
+                            onTap: () => PaymentContact.editPhone(context),
+                          ),
+                          // "Become an Astrologer" is hidden for now. To show it again, uncomment these lines.
+                          // if (_userProfile?.roleName.toLowerCase() != 'astrologer')
+                          //   _buildMenuTile(
+                          //     icon: Icons.auto_awesome_rounded,
+                          //     iconColor: AppColors.accent,
+                          //     title: 'Become an Astrologer',
+                          //     subtitle: _isOpeningApply ? 'Opening secure form…' : 'Apply to consult devotees on Shrigiri Jyotishya',
+                          //     onTap: _openBecomeAstrologer,
+                          //   ),
+                          // Panchanga reminders (Rahu Kala etc.) — same settings as the bell on the Panchanga screen
+                          if (PanchangaNotifications.supported)
                             _buildMenuTile(
-                              icon: Icons.auto_awesome_rounded,
-                              iconColor: AppColors.accent,
-                              title: 'Become an Astrologer',
-                              subtitle: _isOpeningApply ? 'Opening secure form…' : 'Apply to consult devotees on Shrigiri Jyotishya',
-                              onTap: _openBecomeAstrologer,
+                              icon: Icons.notifications_active_outlined,
+                              iconColor: AppColors.panchangaMandala,
+                              title: 'Notifications',
+                              subtitle: 'Panchanga reminders: Rahu Kala, Sri Giri Panchanga, Hora and more',
+                              onTap: () => showPanchangaReminders(context),
                             ),
+                          Builder(
+                            builder: (tileContext) => _buildMenuTile(
+                              icon: Icons.share_rounded,
+                              iconColor: AppColors.serviceRashiMandala,
+                              title: 'Share App',
+                              subtitle: 'Invite family & friends to Shrigiri Jyotishya',
+                              onTap: () => AppShare.shareApp(tileContext),
+                            ),
+                          ),
                           _buildMenuTile(
                             icon: Icons.info_outline_rounded,
                             iconColor: AppColors.serviceSpiritualMandala,

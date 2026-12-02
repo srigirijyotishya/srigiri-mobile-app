@@ -64,7 +64,7 @@ class OrderInvoiceScreen extends StatelessWidget {
     buffer.writeln('====================================================');
     buffer.writeln('Thank you for seeking divine grace with Shrigiri Jyotishya.');
     buffer.writeln('For support, WhatsApp: +91 9739304496');
-    buffer.writeln('Website: https://shrigirijyotishya.com/');
+    buffer.writeln('Website: https://srigirijyotishya.com/');
     buffer.writeln('====================================================');
     return buffer.toString();
   }

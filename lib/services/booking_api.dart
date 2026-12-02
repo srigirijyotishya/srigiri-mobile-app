@@ -122,6 +122,11 @@ class BookingApi {
     return ApiResult(data: ServiceBooking.fromJson(res.data!['data'] as Map<String, dynamic>));
   }
 
+  /// Payment the app could not confirm (closed during UPI, Razorpay error): the server asks
+  /// Razorpay and confirms the booking if the money is there. data: {paid, status, data?}
+  static Future<ApiResult<Map<String, dynamic>>> reconcile(String razorpayOrderId) =>
+      _send('POST', '/service-bookings/reconcile', json: {'razorpay_order_id': razorpayOrderId});
+
   static Future<ApiResult<List<ServiceBooking>>> mine() => _list('/service-bookings/mine');
 
   static Future<ApiResult<ServiceBooking>> detail(String bookingNo) async {

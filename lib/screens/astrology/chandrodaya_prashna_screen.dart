@@ -8,6 +8,7 @@ import 'package:razorpay_flutter/razorpay_flutter.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../../models/invoice_model.dart';
 import '../../services/api_service.dart';
+import '../../services/pending_payment.dart';
 import '../../utils/payment_contact.dart';
 import '../../utils/app_colors.dart';
 import '../../widgets/skeleton_loader.dart';
@@ -344,17 +345,26 @@ class _ChandrodayaPrashnaScreenState extends State<ChandrodayaPrashnaScreen> {
     if (_selectedNumber == null || _isProcessingPayment) return;
     HapticFeedback.selectionClick();
 
-    // Mobile number for Razorpay (asked once in the app instead of on Razorpay's own page)
-    final phone = await PaymentContact.ensurePhone(context);
-    if (phone == null || !mounted) return;
+    // A previous payment that went through after all: show it instead of charging again
+    if (await PendingPayment.settleBeforeNewPayment(context)) return;
+    if (!mounted) return;
 
     setState(() => _isProcessingPayment = true);
+
+    // Mobile number first (asked once, saved on the account; '' for admin / astrologer), so that
+    // cancelling it leaves no unpaid order behind and the order carries the number.
+    final phone = await PaymentContact.ensurePhone(context);
+    if (!mounted) return;
+    if (phone == null) {
+      setState(() => _isProcessingPayment = false);
+      return;
+    }
 
     final user = FirebaseAuth.instance.currentUser;
     final userId = user?.uid ?? 'guest_user';
     final userName = user?.displayName ?? 'Devotee';
     final userEmail = user?.email;
-    final userPhone = phone;
+    final userPhone = phone.isEmpty ? user?.phoneNumber : phone;
 
     final orderRes = await ApiService.createRazorpayOrder(
       serviceSlug: 'chandrodaya_prashna',
@@ -362,11 +372,27 @@ class _ChandrodayaPrashnaScreenState extends State<ChandrodayaPrashnaScreen> {
       userName: userName,
       userEmail: userEmail,
       userPhone: userPhone,
+      consultation: ApiService.consultationPayload(
+        razorpayOrderId: '',
+        serviceSlug: 'chandrodaya_prashna',
+        userId: userId,
+        userName: userName,
+        questionData: _buildQuestionPayload(_selectedNumber!),
+        selectedAnswerId: _selectedNumber!,
+      ),
     );
 
     if (mounted) {
       setState(() => _isProcessingPayment = false);
     }
+
+    // Admin / astrologer: the server made a free order — no Razorpay, show the answer directly
+    if (orderRes?['free'] == true) {
+      await _completeConsultation(orderId: orderRes!['razorpay_order_id'].toString(), paymentId: '', signature: '', free: true);
+      return;
+    }
+
+    if (!mounted) return;
 
     // Pay only against a server order, with the key of the account that created it
     // (no client-side key / amount fallbacks: the backend could not verify such a payment).
@@ -413,6 +439,19 @@ class _ChandrodayaPrashnaScreenState extends State<ChandrodayaPrashnaScreen> {
         !isFallbackOrder &&
         rzpOrderId.startsWith('order_')) {
       options['order_id'] = rzpOrderId;
+      // Kept on the phone until the server confirms it: if Android closes the app during UPI,
+      // the answer is still saved / shown once the payment is confirmed with Razorpay.
+      final chosenNum = _selectedNumber ?? 1;
+      await PendingPayment.save(ApiService.consultationPayload(
+        razorpayOrderId: rzpOrderId,
+        serviceSlug: 'chandrodaya_prashna',
+        userId: userId,
+        userName: userName,
+        userEmail: userEmail,
+        userPhone: userPhone,
+        questionData: _buildQuestionPayload(chosenNum),
+        selectedAnswerId: chosenNum,
+      ));
     }
 
     try {
@@ -427,7 +466,21 @@ class _ChandrodayaPrashnaScreenState extends State<ChandrodayaPrashnaScreen> {
     }
   }
 
-  Future<void> _handlePaymentSuccess(PaymentSuccessResponse response) async {
+  Future<void> _handlePaymentSuccess(PaymentSuccessResponse response) => _completeConsultation(
+        orderId: response.orderId ?? _currentRazorpayOrderId,
+        paymentId: response.paymentId ?? '',
+        signature: response.signature ?? '',
+        free: false,
+      );
+
+  /// After a Razorpay payment, or straight away for admin / astrologer (free): save the answer
+  /// and invoice on the server, then show the result.
+  Future<void> _completeConsultation({
+    required String orderId,
+    required String paymentId,
+    required String signature,
+    required bool free,
+  }) async {
     HapticFeedback.heavyImpact();
     final int chosenNum = _selectedNumber ?? 1;
     final matchedResult = _getMatchedResult(chosenNum);
@@ -439,10 +492,10 @@ class _ChandrodayaPrashnaScreenState extends State<ChandrodayaPrashnaScreen> {
 
     InvoiceModel? invoice;
     try {
-      final rzpPaymentId = response.paymentId ?? '';
-      final rzpOrderId = response.orderId ?? _currentRazorpayOrderId;
+      final rzpPaymentId = paymentId;
+      final rzpOrderId = orderId;
 
-      if (!PaymentSecurityValidator.isValidPaymentId(rzpPaymentId)) {
+      if (!free && !PaymentSecurityValidator.isValidPaymentId(rzpPaymentId)) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text('Security alert: Invalid Payment ID format.')),
@@ -452,19 +505,20 @@ class _ChandrodayaPrashnaScreenState extends State<ChandrodayaPrashnaScreen> {
       }
 
       final user = FirebaseAuth.instance.currentUser;
-      invoice = await ApiService.verifyPaymentAndSave(
+      final verify = ApiService.verifyPaymentAndSave(
         razorpayOrderId: rzpOrderId,
         razorpayPaymentId: rzpPaymentId,
-        razorpaySignature: response.signature ?? '',
+        razorpaySignature: signature,
         serviceSlug: 'chandrodaya_prashna',
         userId: user?.uid ?? 'guest_user',
         userName: user?.displayName ?? 'Devotee',
         userEmail: user?.email,
         userPhone: user?.phoneNumber,
-        amount: _dynamicPrice,
         questionData: questionPayload,
         selectedAnswerId: chosenNum,
       );
+      // Paid: a full-screen loader while the server confirms (the user must not leave or pay again)
+      invoice = free || !mounted ? await verify : await PendingPayment.withLoader(context, () => verify);
     } catch (e) {
       debugPrint('Error saving Chandrodaya verification: $e');
     } finally {
@@ -474,13 +528,17 @@ class _ChandrodayaPrashnaScreenState extends State<ChandrodayaPrashnaScreen> {
     }
 
     if (!mounted) return;
+    if (invoice == null) {
+      // Not confirmed by the server: never claim "verified". The order stays pending on the phone.
+      await PendingPayment.showNotConfirmed(context, free: free);
+      return;
+    }
+    _openResult(chosenNum, matchedResult, invoice,
+        free ? 'No payment needed (admin / astrologer). Answer saved.' : 'Payment Verified! Answer & Invoice Saved.');
+  }
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Payment Verified! Answer & Invoice Saved.'),
-      ),
-    );
-
+  void _openResult(int chosenNum, Map<String, dynamic> matchedResult, InvoiceModel? invoice, String message) {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
     Navigator.push(
       context,
       MaterialPageRoute(
@@ -494,9 +552,23 @@ class _ChandrodayaPrashnaScreenState extends State<ChandrodayaPrashnaScreen> {
     );
   }
 
-  void _handlePaymentError(PaymentFailureResponse response) {
+  Future<void> _handlePaymentError(PaymentFailureResponse response) async {
     HapticFeedback.vibrate();
     if (!mounted) return;
+
+    // Razorpay can report an error ("Something went wrong") although the UPI payment went through.
+    // Ask the server (which asks Razorpay) before telling the user it failed.
+    final orderId = _currentRazorpayOrderId;
+    if (orderId.startsWith('order_')) {
+      final r = await PendingPayment.confirmWithLoader(context, orderId);
+      if (!mounted) return;
+      if (r.paid) {
+        final chosenNum = _selectedNumber ?? 1;
+        _openResult(chosenNum, _getMatchedResult(chosenNum), r.invoice, 'Payment received! Answer & Invoice Saved.');
+        return;
+      }
+    }
+
     setState(() => _isProcessingPayment = false);
     String lang = context.locale.languageCode;
     final messages = {

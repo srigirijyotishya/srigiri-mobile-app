@@ -8,12 +8,13 @@ class CartService extends ChangeNotifier {
   factory CartService() => instance;
 
   CartService._internal() {
-    _loadFromPrefs();
+    _ready = _loadFromPrefs();
   }
 
   static const String _storageKey = 'astro-cart-storage';
   final List<CartItemModel> _items = [];
   bool _loaded = false;
+  late final Future<void> _ready;
 
   List<CartItemModel> get items => List.unmodifiable(_items);
   bool get isLoaded => _loaded;
@@ -104,6 +105,15 @@ class CartService extends ChangeNotifier {
     _items.removeWhere((item) => item.id == productId);
     notifyListeners();
     await _saveToPrefs();
+  }
+
+  /// Takes bought quantities out of the cart; anything added since then stays.
+  Future<void> removePurchased(Map<String, int> bought) async {
+    await _ready;
+    for (final e in bought.entries) {
+      final item = findItem(e.key);
+      if (item != null) await updateQuantity(e.key, item.quantity - e.value);
+    }
   }
 
   Future<void> clearCart() async {

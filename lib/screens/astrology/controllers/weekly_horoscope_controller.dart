@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import '../../../models/horoscope_model.dart';
 import '../../../services/api_service.dart';
 import '../../../services/translation_service.dart';
-import '../../../utils/app_colors.dart';
+import '../../../utils/app_share.dart';
 
 class WeeklyHoroscopeController extends ChangeNotifier {
   List<ZodiacSignModel> _zodiacSigns = [];
@@ -199,42 +199,25 @@ class WeeklyHoroscopeController extends ChangeNotifier {
     }
   }
 
-  Future<void> shareOrCopy(BuildContext context, String lang) async {
+  /// Share sheet with the app's share image, like Profile → Share App, with this horoscope as text.
+  /// The app link is near the top, because some apps cut long captions at the end.
+  Future<void> shareHoroscope(BuildContext context, String lang) async {
     if (_horoscopeData == null) return;
     final startStr = formatIsoDate(_horoscopeData!.weekStartDate);
     final endStr = formatIsoDate(_horoscopeData!.weekEndDate);
     final parihara = displayParihara;
+    final download = {'kn': 'ಆ್ಯಪ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ', 'hi': 'ऐप डाउनलोड करें'}[lang] ?? 'Download the app';
+    final remedy = {'kn': 'ಪರಿಹಾರ', 'hi': 'परिहार'}[lang] ?? 'Remedy';
 
-    final shareText = '''
-✨ ${_horoscopeData!.zodiacSignName} — $displayTitle ✨
-📅 $startStr - $endStr
+    final text = [
+      '✨ ${_horoscopeData!.zodiacSignName} — $displayTitle ✨',
+      '📅 $startStr - $endStr',
+      '🔮 Shrigiri Jyotishya · $download:\n${AppShare.playStoreUrl}',
+      '',
+      displayPrediction,
+      if (parihara != null && parihara.isNotEmpty) '\n$remedy: $parihara',
+    ].join('\n').trim();
 
-$displayPrediction
-${parihara != null && parihara.isNotEmpty ? '\nಪರಿಹಾರ: $parihara' : ''}
-
-🔮 Shrigiri Jyotishya
-'''.trim();
-
-    await Clipboard.setData(ClipboardData(text: shareText));
-    if (!context.mounted) return;
-
-    final copiedMsg = {
-      'kn': 'ರಾಶಿಭವಿಷ್ಯವನ್ನು ನಕಲಿಸಲಾಗಿದೆ (Copied to Share)!',
-      'en': 'Horoscope copied to clipboard for sharing!',
-      'hi': 'राशिफल क्लिपबोर्ड पर कॉपी हो गया!',
-    };
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        backgroundColor: AppColors.primaryDark,
-        content: Text(
-          copiedMsg[lang] ?? copiedMsg['en']!,
-          style: Theme.of(context)
-              .textTheme
-              .bodySmall
-              ?.copyWith(color: AppColors.surface),
-        ),
-      ),
-    );
+    await AppShare.shareText(context, text);
   }
 }

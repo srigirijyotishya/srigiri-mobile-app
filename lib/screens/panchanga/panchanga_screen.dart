@@ -25,6 +25,7 @@ class _PanchangaScreenState extends State<PanchangaScreen> {
   DateTime _now = DateTime.now();
   Timer? _tick;
   bool _loadingFirst = false;
+  final Set<int> _openNotes = {}; // slot ids whose note is open
 
   static const Map<String, Map<String, String>> _t = {
     'title': {'en': 'Panchanga', 'kn': 'ಪಂಚಾಂಗ', 'hi': 'पंचांग'},
@@ -575,7 +576,9 @@ class _PanchangaScreenState extends State<PanchangaScreen> {
     final text = Theme.of(context).textTheme;
     final color = _kaalaColors[s.code] ?? AppColors.textSecondary;
     final active = _isActive(slot);
-    return Container(
+    final note = _noteOf(s, slot, _lang);
+    final open = note != null && _openNotes.contains(slot.id);
+    final row = Container(
       margin: const EdgeInsets.symmetric(vertical: 3),
       padding: const EdgeInsets.fromLTRB(0, 0, 10, 0),
       decoration: BoxDecoration(
@@ -611,8 +614,17 @@ class _PanchangaScreenState extends State<PanchangaScreen> {
             if (active)
               Text(tr('now'), style: text.bodySmall?.copyWith(fontSize: 11, color: AppColors.statusCancelled, fontWeight: FontWeight.bold)),
           ]),
+          if (note != null) _NoteArrow(open: open, color: color),
         ]),
       ),
+    );
+    if (note == null) return row;
+    return _NoteAccordion(
+      row: row,
+      note: note,
+      open: open,
+      color: color,
+      onTap: () => setState(() => open ? _openNotes.remove(slot.id) : _openNotes.add(slot.id)),
     );
   }
 
@@ -624,21 +636,102 @@ class _PanchangaScreenState extends State<PanchangaScreen> {
 
   // ------------------------------------------------------------------ reminders
 
-  Future<void> _openReminders(PanchangaData data) async {
-    await showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: AppColors.surface,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
-      builder: (_) => _RemindersSheet(data: data, lang: _lang),
-    );
+  Future<void> _openReminders(PanchangaData data) => showPanchangaReminders(context);
+}
+
+/// Opens the Panchanga "Reminders" sheet (which timings notify, quiet night, on-time delivery).
+/// Used by the bell on the Panchanga screen and by Profile → Notifications.
+/// Downloads the Panchanga data first if this phone does not have it yet.
+Future<void> showPanchangaReminders(BuildContext context) async {
+  final langCode = context.locale.languageCode;
+  final lang = ['en', 'kn', 'hi'].contains(langCode) ? langCode : 'en';
+  var data = PanchangaRepository.data.value;
+  if (data == null) {
+    await PanchangaRepository.sync(force: true);
+    data = PanchangaRepository.data.value;
   }
+  if (!context.mounted) return;
+  if (data == null) {
+    const msg = {
+      'en': 'Could not load the panchanga. Check your internet connection.',
+      'kn': 'ಪಂಚಾಂಗ ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ.',
+      'hi': 'पंचांग लोड नहीं हुआ। इंटरनेट जांचें।',
+    };
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg[lang]!)));
+    return;
+  }
+  await showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: AppColors.surface,
+    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+    builder: (_) => _RemindersSheet(data: data!, lang: lang),
+  );
 }
 
 /// True when [date] is the vaara running now (the Hindu day changes at 6 AM): its finished timings are hidden.
 bool _isCurrentVaara(DateTime date, DateTime now) {
   final v = Panchanga.vaaraDate(now);
   return v.year == date.year && v.month == date.month && v.day == date.day;
+}
+
+/// The note written in the admin panel for this timing (the same text its notification shows), or null.
+String? _noteOf(PanchangaSection section, PanchangaSlot slot, String lang) {
+  final note = section.label(slot.labelId)?.notifyBody?.of(lang).trim() ?? '';
+  return note.isEmpty ? null : note;
+}
+
+class _NoteArrow extends StatelessWidget {
+  final bool open;
+  final Color color;
+  const _NoteArrow({required this.open, required this.color});
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(left: 6),
+        child: Center(
+          child: AnimatedRotation(
+            turns: open ? 0.5 : 0,
+            duration: const Duration(milliseconds: 180),
+            child: Icon(Icons.expand_more_rounded, size: 20, color: color),
+          ),
+        ),
+      );
+}
+
+/// A timing row that opens its note when tapped.
+class _NoteAccordion extends StatelessWidget {
+  final Widget row;
+  final String note;
+  final bool open;
+  final Color color;
+  final VoidCallback onTap;
+  const _NoteAccordion({required this.row, required this.note, required this.open, required this.color, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          row,
+          AnimatedSize(
+            duration: const Duration(milliseconds: 180),
+            alignment: Alignment.topCenter,
+            child: !open
+                ? const SizedBox(width: double.infinity)
+                : Container(
+                    margin: const EdgeInsets.only(bottom: 4),
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: AppColors.surface.withValues(alpha: 0.88),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: color.withValues(alpha: 0.35)),
+                    ),
+                    child: Text(note, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.textPrimary, height: 1.4)),
+                  ),
+          ),
+        ]),
+      );
 }
 
 /// Gowri / Hora / Dina Muhurta for the selected day, with a Day / Night switch and the running slot highlighted.
@@ -659,6 +752,7 @@ class _SlotsCard extends StatefulWidget {
 class _SlotsCardState extends State<_SlotsCard> {
   String? _period;
   bool _showInfo = false;
+  final Set<int> _openNotes = {};
 
   bool get _hidePast => _isCurrentVaara(widget.date, widget.now);
 
@@ -771,7 +865,9 @@ class _SlotsCardState extends State<_SlotsCard> {
       _ => (AppColors.textSecondary, AppColors.background),
     };
 
-    return Container(
+    final note = _noteOf(widget.section, slot, widget.lang);
+    final open = note != null && _openNotes.contains(slot.id);
+    final row = Container(
       margin: const EdgeInsets.symmetric(vertical: 3),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
@@ -802,7 +898,16 @@ class _SlotsCardState extends State<_SlotsCard> {
           decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(12), border: Border.all(color: fg.withValues(alpha: 0.5))),
           child: Text(label?.name.of(widget.lang) ?? '—', style: text.bodySmall?.copyWith(color: fg, fontWeight: FontWeight.bold)),
         ),
+        if (note != null) _NoteArrow(open: open, color: accent),
       ]),
+    );
+    if (note == null) return row;
+    return _NoteAccordion(
+      row: row,
+      note: note,
+      open: open,
+      color: accent,
+      onTap: () => setState(() => open ? _openNotes.remove(slot.id) : _openNotes.add(slot.id)),
     );
   }
 }
