@@ -17,10 +17,33 @@ import 'service_booking_screen.dart';
 class OurServicesScreen extends StatefulWidget {
   final bool showBackButton;
 
+  /// Opens this service's details sheet as soon as the list has loaded (tap on a Home card).
+  final String? openCardId;
+
   const OurServicesScreen({
     super.key,
     this.showBackButton = true,
+    this.openCardId,
   });
+
+  /// Image / colours of the service card at [index] (same on Home and on this screen).
+  static ({String asset, List<Color> gradient, Color mandala}) cardStyle(int index) => (
+        asset: _OurServicesScreenState._serviceAssets[index % _OurServicesScreenState._serviceAssets.length],
+        gradient: _OurServicesScreenState._serviceGradients[index % _OurServicesScreenState._serviceGradients.length],
+        mandala: _OurServicesScreenState._serviceMandalas[index % _OurServicesScreenState._serviceMandalas.length],
+      );
+
+  /// "₹500", "From ₹300" (priced options) or null when no fee is shown.
+  static String? feeLabel(WebsiteServiceCard service, String lang) {
+    final from = {'kn': 'ಇಂದ', 'en': 'From', 'hi': 'से शुरू'}[lang] ?? 'From';
+    if (service.hasPricedPoints) {
+      final price = _OurServicesScreenState.money(service.startingPrice);
+      return lang == 'en' ? '$from ₹$price' : '₹$price $from';
+    }
+    return service.consultationFeeStatus && service.consultationFee > 0
+        ? '₹${_OurServicesScreenState.money(service.consultationFee)}'
+        : null;
+  }
 
   @override
   State<OurServicesScreen> createState() => _OurServicesScreenState();
@@ -84,6 +107,25 @@ class _OurServicesScreenState extends State<OurServicesScreen> {
       _servicesData = data;
       _isLoading = false;
       _hasError = data == null;
+    });
+    _openRequestedCard();
+  }
+
+  bool _openedRequested = false;
+
+  /// Home → service card: show that service's details sheet right away (once).
+  void _openRequestedCard() {
+    final id = widget.openCardId;
+    final cards = _servicesData?.cards ?? const <WebsiteServiceCard>[];
+    if (_openedRequested || id == null) return;
+    final index = cards.indexWhere((c) => c.id == id);
+    if (index < 0) return;
+    _openedRequested = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      var lang = context.locale.languageCode;
+      if (!['kn', 'en', 'hi'].contains(lang)) lang = 'kn';
+      _openServiceDetailModal(cards[index], index, lang);
     });
   }
 
@@ -460,8 +502,8 @@ class _OurServicesScreenState extends State<OurServicesScreen> {
     final isTablet = screenWidth >= 600;
     final isLargeTablet = screenWidth >= 900;
     final serviceCrossAxisCount = isLargeTablet ? 4 : (isTablet ? 3 : 2);
-    final serviceAspectRatio = isLargeTablet ? 1.0 : (isTablet ? 0.96 : 0.86);
-    final interactiveAspectRatio = isLargeTablet ? 1.05 : (isTablet ? 1.0 : 0.92);
+    // Fixed, shorter card height (same as the Home grid), the same on every phone width
+    final double cardHeight = isTablet ? 176 : 158;
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -635,24 +677,17 @@ class _OurServicesScreenState extends State<OurServicesScreen> {
                                       crossAxisCount: serviceCrossAxisCount,
                                       crossAxisSpacing: 14,
                                       mainAxisSpacing: 14,
-                                      childAspectRatio: serviceAspectRatio,
+                                      mainAxisExtent: cardHeight,
                                     ),
                                     itemCount: _servicesData!.cards.length,
                                     itemBuilder: (context, index) {
                                       final service =
                                           _servicesData!.cards[index];
                                       // Priced by options → "From ₹<cheapest option>"
-                                      final fromLabel = {'kn': 'ಇಂದ', 'en': 'From', 'hi': 'से शुरू'}[lang] ?? 'From';
-                                      final feeStr = service.hasPricedPoints
-                                          ? (lang == 'en'
-                                              ? '$fromLabel ₹${money(service.startingPrice)}'
-                                              : '₹${money(service.startingPrice)} $fromLabel')
-                                          : service.consultationFeeStatus &&
-                                                  service.consultationFee > 0
-                                              ? '₹${money(service.consultationFee)}'
-                                              : null;
+                                      final feeStr = OurServicesScreen.feeLabel(service, lang);
 
                                       return ServiceCard(
+                                        compact: true,
                                         title: service.title,
                                         subtitle: feeStr,
                                         imageAsset: _serviceAssets[index %
@@ -691,17 +726,21 @@ class _OurServicesScreenState extends State<OurServicesScreen> {
                                   const SizedBox(height: 12),
 
                                   // [Chat #19: GridView of interactive service cards]
-                                  GridView.count(
+                                  GridView(
                                     shrinkWrap: true,
                                     physics:
                                         const NeverScrollableScrollPhysics(),
                                     padding: EdgeInsets.zero,
-                                    crossAxisCount: serviceCrossAxisCount,
-                                    crossAxisSpacing: 14,
-                                    mainAxisSpacing: 14,
-                                    childAspectRatio: interactiveAspectRatio,
+                                    gridDelegate:
+                                        SliverGridDelegateWithFixedCrossAxisCount(
+                                      crossAxisCount: serviceCrossAxisCount,
+                                      crossAxisSpacing: 14,
+                                      mainAxisSpacing: 14,
+                                      mainAxisExtent: cardHeight,
+                                    ),
                                     children: [
                                       ServiceCard(
+                                        compact: true,
                                         title: "service_chandrodaya".tr(),
                                         imageAsset: 'assets/images/flower.png',
                                         gradientColors: const [
@@ -723,6 +762,7 @@ class _OurServicesScreenState extends State<OurServicesScreen> {
                                         },
                                       ),
                                       ServiceCard(
+                                        compact: true,
                                         title: "service_astrology".tr(),
                                         imageAsset: 'assets/images/glob.png',
                                         gradientColors: const [
@@ -744,6 +784,7 @@ class _OurServicesScreenState extends State<OurServicesScreen> {
                                         },
                                       ),
                                       ServiceCard(
+                                        compact: true,
                                         title: "service_rashi".tr(),
                                         imageAsset: 'assets/images/rashi.png',
                                         gradientColors: const [

@@ -47,6 +47,9 @@ class ServiceCard extends StatelessWidget {
   final double? width;
   final EdgeInsetsGeometry? margin;
 
+  /// Shorter card: smaller picture, arrow button and padding (Home grid).
+  final bool compact;
+
   const ServiceCard({
     super.key,
     required this.title,
@@ -66,6 +69,7 @@ class ServiceCard extends StatelessWidget {
     this.mandalaOffsetBottom,
     this.width,
     this.margin,
+    this.compact = false,
   });
 
   /// Map legacy enum icon types to the 3D asset illustrations
@@ -97,9 +101,9 @@ class ServiceCard extends StatelessWidget {
               ]);
 
     final isTablet = MediaQuery.of(context).size.width >= 600;
-    final double assetSize = isTablet ? 72.0 : 64.0;
-    final double buttonSize = isTablet ? 38.0 : 34.0;
-    final double buttonIconSize = isTablet ? 19.0 : 17.0;
+    final double assetSize = compact ? (isTablet ? 60.0 : 50.0) : (isTablet ? 72.0 : 64.0);
+    final double buttonSize = compact ? (isTablet ? 32.0 : 28.0) : (isTablet ? 38.0 : 34.0);
+    final double buttonIconSize = compact ? (isTablet ? 16.0 : 15.0) : (isTablet ? 19.0 : 17.0);
 
     // Resolve mandala watermark color & customizable attributes
     final resolvedMandalaColor =
@@ -159,7 +163,7 @@ class ServiceCard extends StatelessWidget {
             // 2. Card Content (Positioned.fill ensures 100% true horizontal & vertical centering)
             Positioned.fill(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+                padding: EdgeInsets.symmetric(horizontal: 10, vertical: compact ? 8 : 12),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.center,
